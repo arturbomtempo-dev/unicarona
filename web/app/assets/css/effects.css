@@ -1,0 +1,99 @@
+@utility bg-app {
+    background-color: var(--background);
+    background-image:
+        radial-gradient(
+            circle at 5% 8%,
+            color-mix(in srgb, var(--accent) 55%, transparent) 0,
+            transparent 27%
+        ),
+        radial-gradient(
+            circle at 92% 88%,
+            color-mix(in srgb, var(--sky-soft) 55%, transparent) 0,
+            transparent 28%
+        );
+}
+
+@utility glass-card {
+    background: color-mix(in srgb, var(--card) var(--glass-card-bg-mix), transparent);
+    border: 1px solid
+        color-mix(in srgb, var(--foreground) var(--glass-card-border-mix), transparent);
+    box-shadow: var(--shadow-glass-card);
+    backdrop-filter: blur(var(--glass-card-blur)) saturate(var(--glass-card-saturate));
+}
+
+@utility glass-header {
+    background: color-mix(in srgb, var(--surface) var(--glass-header-bg-mix), transparent);
+    border-bottom: 1px solid
+        color-mix(in srgb, var(--foreground) var(--glass-header-border-mix), transparent);
+    backdrop-filter: blur(var(--glass-header-blur)) saturate(var(--glass-header-saturate));
+}
+
+@utility glass-dock {
+    background: color-mix(in srgb, var(--card) var(--glass-dock-bg-mix), transparent);
+    border: 1px solid
+        color-mix(in srgb, var(--foreground) var(--glass-dock-border-mix), transparent);
+    backdrop-filter: blur(var(--glass-dock-blur)) saturate(var(--glass-dock-saturate));
+}
+
+@utility glass-dialog {
+    background: color-mix(in srgb, var(--popover) var(--glass-dialog-bg-mix), transparent);
+    box-shadow: var(--shadow-glass-dialog);
+    backdrop-filter: blur(var(--glass-dialog-blur)) saturate(var(--glass-dialog-saturate));
+}
+
+@utility bg-primary-gradient {
+    background-image: var(--gradient-brand);
+}
+
+@utility hero-card {
+    background-image: var(--gradient-hero);
+}
+
+@utility bar-fill {
+    background-image: linear-gradient(
+        180deg,
+        var(--primary),
+        color-mix(in srgb, var(--primary) 45%, var(--sky))
+    );
+    box-shadow: var(--shadow-bar-fill);
+}
+
+@utility route-glow {
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--primary) 80%, transparent));
+}
+
+@utility grain {
+    position: relative;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    &::before {
+        background-image:
+            radial-gradient(
+                circle at 0% 0%,
+                color-mix(in srgb, var(--primary-foreground) 16%, transparent) 0,
+                transparent 45%
+            ),
+            radial-gradient(
+                circle at 100% 100%,
+                color-mix(in srgb, var(--sky) 22%, transparent) 0,
+                transparent 50%
+            );
+    }
+
+    &::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 160px;
+        opacity: 0.32;
+        mix-blend-mode: overlay;
+    }
+}

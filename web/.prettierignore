@@ -1,0 +1,6 @@
+.nuxt
+.output
+coverage
+node_modules
+app/assets/css/tokens.css
+app/lib/design-tokens.ts
