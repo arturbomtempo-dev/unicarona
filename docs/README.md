@@ -97,12 +97,12 @@ _**Abstract**. The daily commute to university weighs on the budget of many stud
 
 # Tools
 
-| Environment        | Platform         | Access                                                                                                                  |
-| ------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Navigable prototype | Lovable         | https://carona-uni-amiga.lovable.app                                                                                    |
-| Website hosting    | Vercel           | https://unicarona-app.vercel.app                                                                                        |
-| Final presentation | Vercel           | https://apresentacao-unicarona.vercel.app/                                                                              |
-| Final video        | YouTube          | https://www.youtube.com/watch?v=k_cgXKXcvXs                                                                             |
-| API hosting        | Render           | https://unicarona-api.onrender.com/api                                                                                  |
-| API documentation  | Swagger          | `http://localhost:8000/api/docs` with the API running locally (disabled in production through the `SWAGGER_ENABLED` variable) |
-| Android app        | Expo (EAS Build) | Internal-distribution APK, built for each release and shared by the team                                                |
+| Environment         | Platform         | Access                                                                                                                        |
+| ------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Navigable prototype | Lovable          | https://carona-uni-amiga.lovable.app                                                                                          |
+| Website hosting     | Vercel           | https://unicarona-app.vercel.app                                                                                              |
+| Final presentation  | Vercel           | https://apresentacao-unicarona.vercel.app/                                                                                    |
+| Final video         | YouTube          | https://www.youtube.com/watch?v=k_cgXKXcvXs                                                                                   |
+| API hosting         | Render           | https://unicarona-api.onrender.com/api                                                                                        |
+| API documentation   | Swagger          | `http://localhost:8000/api/docs` with the API running locally (disabled in production through the `SWAGGER_ENABLED` variable) |
+| Android app         | Expo (EAS Build) | Internal-distribution APK, built for each release and shared by the team                                                      |

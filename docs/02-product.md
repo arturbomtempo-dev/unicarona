@@ -1,5 +1,5 @@
-
 <a name="product"></a>
+
 # 2. Nosso Produto
 
 ## 2.1 Visão do Produto
@@ -14,26 +14,27 @@
 
 ## 2.2 Nosso Produto
 
-| **É** | **NÃO É** |
-| --- | --- |
-| App mobile + painel web | App de mobilidade urbana (Uber, 99) |
-| Multiplataforma (Android e web) | Grupo informal de caronas (WhatsApp, murais) |
-| Restrito à comunidade acadêmica verificada (email institucional) | Rede social ou app de chat |
+| **É**                                                                         | **NÃO É**                                     |
+| ----------------------------------------------------------------------------- | --------------------------------------------- |
+| App mobile + painel web                                                       | App de mobilidade urbana (Uber, 99)           |
+| Multiplataforma (Android e web)                                               | Grupo informal de caronas (WhatsApp, murais)  |
+| Restrito à comunidade acadêmica verificada (email institucional)              | Rede social ou app de chat                    |
 | Facilitador de rateio de custos entre estudantes que já fazem o mesmo trajeto | Serviço de transporte remunerado/profissional |
 
-| **FAZ** | **NÃO FAZ** |
-| --- | --- |
-| Verifica identidade via email institucional (.edu.br) | Não organiza transporte remunerado |
+| **FAZ**                                                           | **NÃO FAZ**                                                |
+| ----------------------------------------------------------------- | ---------------------------------------------------------- |
+| Verifica identidade via email institucional (.edu.br)             | Não organiza transporte remunerado                         |
 | Motorista anuncia carona (origem, destino, horário, vagas, preço) | Não aceita cartão de crédito/débito (pagamento só via PIX) |
-| Passageiro busca e solicita caronas por data/origem/destino | Não possui chat em grupo |
-| Motorista aprova ou rejeita solicitações | Não possui denúncia de segurança ou moderação de conteúdo |
-| Processa pagamento via PIX (QR code com expiração de 15 min) | Não suporta múltiplos pontos de embarque por carona |
-| Rastreia a localização do motorista em tempo real | Não suporta caronas recorrentes (cada anúncio é pontual) |
-| Envia notificações (aprovação, rejeição, lembrete, cancelamento) | Não usa Google Maps para busca de endereços |
-| Permite avaliação mútua entre motorista e passageiro | |
-| Mantém histórico de caronas e dashboard de métricas | |
+| Passageiro busca e solicita caronas por data/origem/destino       | Não possui chat em grupo                                   |
+| Motorista aprova ou rejeita solicitações                          | Não possui denúncia de segurança ou moderação de conteúdo  |
+| Processa pagamento via PIX (QR code com expiração de 15 min)      | Não suporta múltiplos pontos de embarque por carona        |
+| Rastreia a localização do motorista em tempo real                 | Não suporta caronas recorrentes (cada anúncio é pontual)   |
+| Envia notificações (aprovação, rejeição, lembrete, cancelamento)  | Não usa Google Maps para busca de endereços                |
+| Permite avaliação mútua entre motorista e passageiro              |                                                            |
+| Mantém histórico de caronas e dashboard de métricas               |                                                            |
 
 ## 2.3 Personas
+
 <h2>Persona 1: Passageira</h2>
 <table>
   <tr>

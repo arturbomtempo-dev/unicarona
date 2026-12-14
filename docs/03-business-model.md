@@ -212,17 +212,17 @@ Porque atinge diretamente o público-alvo, estudantes com vínculo acadêmico at
 
 # 3.6. Modelo de Negócio: Visão Resumida
 
-| Elemento              | Resposta |
-| --------------------- | -------- |
-| **Problema**          | Alto custo, ineficiência e insegurança no deslocamento diário de estudantes universitários, somados à dificuldade dos anunciantes em alcançar esse público de forma segmentada. |
-| **Cliente**           | Estudantes universitários, motoristas e passageiros, com vínculo acadêmico verificado por e-mail institucional. |
-| **Pagador**           | Patrocinadores e anunciantes que exibem anúncios dentro do aplicativo. |
+| Elemento              | Resposta                                                                                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Problema**          | Alto custo, ineficiência e insegurança no deslocamento diário de estudantes universitários, somados à dificuldade dos anunciantes em alcançar esse público de forma segmentada.             |
+| **Cliente**           | Estudantes universitários, motoristas e passageiros, com vínculo acadêmico verificado por e-mail institucional.                                                                             |
+| **Pagador**           | Patrocinadores e anunciantes que exibem anúncios dentro do aplicativo.                                                                                                                      |
 | **Solução**           | Aplicativo mobile e painel web gratuitos que conectam estudantes verificados para dividir caronas com segurança, rastreamento em tempo real e pagamento via PIX entre os próprios usuários. |
-| **Proposta de valor** | Caronas mais baratas e seguras, sem custo de uso do aplicativo, para os estudantes; exposição segmentada e recorrente a um público universitário qualificado, para os anunciantes. |
-| **Receita**           | Exibição de anúncios patrocinados dentro do aplicativo. |
-| **Preço**             | R$ 20,00 por mil impressões exibidas, CPM. |
-| **Aquisição**         | Parcerias institucionais com universidades, como centros acadêmicos, DCE e coordenações de curso. |
-| **Diferencial**       | Verificação institucional (.edu.br), que garante público 100% universitário e torna o ambiente confiável para os estudantes e valioso para os anunciantes. |
+| **Proposta de valor** | Caronas mais baratas e seguras, sem custo de uso do aplicativo, para os estudantes; exposição segmentada e recorrente a um público universitário qualificado, para os anunciantes.          |
+| **Receita**           | Exibição de anúncios patrocinados dentro do aplicativo.                                                                                                                                     |
+| **Preço**             | R$ 20,00 por mil impressões exibidas, CPM.                                                                                                                                                  |
+| **Aquisição**         | Parcerias institucionais com universidades, como centros acadêmicos, DCE e coordenações de curso.                                                                                           |
+| **Diferencial**       | Verificação institucional (.edu.br), que garante público 100% universitário e torna o ambiente confiável para os estudantes e valioso para os anunciantes.                                  |
 
 ---
 

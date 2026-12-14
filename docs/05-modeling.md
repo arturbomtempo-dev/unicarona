@@ -111,15 +111,15 @@ Os requisitos que a Seção 4.1 atribui ao **sistema** (RF003, RF007 a RF009, RF
 
 O quadro a seguir relaciona cada épico às histórias que o compõem, aos requisitos funcionais da Seção 4.1 e aos módulos da API apresentados na Seção 5.2.
 
-| **Épico**                           | **Histórias** | **Requisitos funcionais**                | **Módulo (Seção 5.2)**          | **Prioridade** | **Sprint** |
-| ----------------------------------- | ------------- | ---------------------------------------- | ------------------------------- | -------------- | ---------- |
-| 1. Conta e identidade acadêmica     | US01–US07     | RF001 a RF009                            | Usuários                        | Essencial      | Sprint 3   |
-| 2. Oferta de caronas                | US08–US12     | RF010 a RF013                            | Pagamentos (RF010) e Caronas    | Essencial      | Sprint 4   |
-| 3. Busca, solicitação e confirmação | US13–US20     | RF014 a RF021                            | Caronas e Solicitações          | Essencial      | Sprint 4   |
-| 4. Pagamento e estorno              | US21–US23     | RF022, RF023, RF024, RF026               | Pagamentos e Caronas            | Essencial      | Sprint 5   |
-| 5. Corrida em tempo real            | US24–US27     | RF030, RF031, RF032, RF039               | Trajeto em tempo real e Caronas | Essencial      | Sprint 5   |
+| **Épico**                           | **Histórias** | **Requisitos funcionais**                | **Módulo (Seção 5.2)**          | **Prioridade** | **Sprint**    |
+| ----------------------------------- | ------------- | ---------------------------------------- | ------------------------------- | -------------- | ------------- |
+| 1. Conta e identidade acadêmica     | US01–US07     | RF001 a RF009                            | Usuários                        | Essencial      | Sprint 3      |
+| 2. Oferta de caronas                | US08–US12     | RF010 a RF013                            | Pagamentos (RF010) e Caronas    | Essencial      | Sprint 4      |
+| 3. Busca, solicitação e confirmação | US13–US20     | RF014 a RF021                            | Caronas e Solicitações          | Essencial      | Sprint 4      |
+| 4. Pagamento e estorno              | US21–US23     | RF022, RF023, RF024, RF026               | Pagamentos e Caronas            | Essencial      | Sprint 5      |
+| 5. Corrida em tempo real            | US24–US27     | RF030, RF031, RF032, RF039               | Trajeto em tempo real e Caronas | Essencial      | Sprint 5      |
 | 6. Notificações                     | US28–US33     | RF025, RF027, RF028, RF029, RF040, RF041 | Notificações                    | Essencial      | Sprints 4 e 5 |
-| 7. Reputação, histórico e métricas  | US34–US39     | RF033 a RF038                            | Avaliações, Caronas e Usuários  | Desejável      | Sprint 5   |
+| 7. Reputação, histórico e métricas  | US34–US39     | RF033 a RF038                            | Avaliações, Caronas e Usuários  | Desejável      | Sprint 5      |
 
 As 39 histórias cobrem integralmente os 41 requisitos funcionais da Seção 4.1: nenhum requisito ficou sem história associada e nenhuma história introduz funcionalidade fora do escopo acordado, respeitando também as restrições arquiteturais da Seção 4.3, em especial o preço fixo e igual para todas as caronas, a ausência de chat, de denúncia de segurança, de caronas recorrentes e de múltiplos pontos de embarque.
 
@@ -218,11 +218,11 @@ Para manter a legibilidade do diagrama, os identificadores de requisito não for
 
 #### Componentes reutilizados, adquiridos e desenvolvidos
 
-| **Categoria**                                            | **Componentes**                                                                                                                                                   |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Reutilizados (soluções prontas de terceiros/open source) | Navegador web, SGBD PostgreSQL (Supabase), broker RabbitMQ (CloudAMQP), canal WebSocket (Supabase Realtime), Firebase Cloud Messaging, framework NestJS, biblioteca de mapa MapLibre e mapas do OpenFreeMap           |
-| Adquiridos (serviços externos proprietários)             | Gateway de pagamento PIX (Asaas, em sandbox) e API de mapas/geocodificação (LocationIQ), ambos em planos gratuitos ou de teste                                    |
-| Desenvolvidos pela equipe                                | Clientes web e mobile, API com os módulos de Usuários, Caronas, Solicitações, Trajeto em tempo real, Avaliações, Notificações e Pagamentos, e o Worker de eventos |
+| **Categoria**                                            | **Componentes**                                                                                                                                                                                             |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reutilizados (soluções prontas de terceiros/open source) | Navegador web, SGBD PostgreSQL (Supabase), broker RabbitMQ (CloudAMQP), canal WebSocket (Supabase Realtime), Firebase Cloud Messaging, framework NestJS, biblioteca de mapa MapLibre e mapas do OpenFreeMap |
+| Adquiridos (serviços externos proprietários)             | Gateway de pagamento PIX (Asaas, em sandbox) e API de mapas/geocodificação (LocationIQ), ambos em planos gratuitos ou de teste                                                                              |
+| Desenvolvidos pela equipe                                | Clientes web e mobile, API com os módulos de Usuários, Caronas, Solicitações, Trajeto em tempo real, Avaliações, Notificações e Pagamentos, e o Worker de eventos                                           |
 
 ## 5.3. Modelo de dados
 
@@ -241,4 +241,3 @@ Cada usuário pode ter zero ou várias sessões e dispositivos e zero ou uma car
 Em `rides`, os índices B-tree compostos abrangem `(driver_id, departure_at)` e `(status, departure_at)`. Origem e destino usam o tipo PostGIS `geography(Point,4326)`, cada um com índice GiST. As restrições `CHECK` limitam `seats` a 1 a 4, validam o formato de `vehicle_plate` e exigem `fare_cents > 0` e `fee_cents >= 0`, com valores em centavos. O enum `ride_status` admite `published`, `in_progress`, `completed`, `cancelled` e `cancelled_no_show`, com padrão `published`; `tracking_token`, `started_at` e `completed_at` apoiam o acompanhamento e o registro da execução da carona.
 
 Em `ride_requests`, os índices B-tree compostos abrangem `(ride_id, status)` e `(passenger_id, created_at)`. O índice único parcial `ride_requests_ride_passenger_active_unique` impede mais de uma solicitação do mesmo passageiro na mesma carona quando o estado é `pending` ou `approved`, preservando o histórico dos demais estados. O enum `ride_request_status` admite `pending`, `approved`, `rejected`, `cancelled` e `expired`, com padrão `pending`; `expired` identifica a solicitação cujo pagamento não foi confirmado no prazo. Os enums `account_status` e `client_type` e a nulabilidade das colunas também estão indicados na figura. As seis tabelas têm segurança por linha (RLS) ativada; a API usa a credencial de serviço e autentica as operações por sessão e JWT.
-

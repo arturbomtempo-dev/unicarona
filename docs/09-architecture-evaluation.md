@@ -24,26 +24,26 @@ Cada requisito segue o formato de cenário de atributo de qualidade do ATAM (atr
 
 **Ferramentas utilizadas:**
 
-| Requisito | Ferramenta | O que mediu |
-| --- | --- | --- |
-| RNF001 | `curl`, `openssl s_client` e [Qualys SSL Labs](https://www.ssllabs.com/ssltest/) | Redirecionamento para HTTPS, versão do TLS, certificado e nota da configuração |
-| RNF001 e RNF004 | Vitest (testes unitários, de integração e e2e da API) | Regra de redirecionamento, hash bcrypt gravado no banco |
-| RNF002 | Vitest (testes de integração do pagamento) | Até 3 tentativas de 3 segundos na geração do QR code |
-| RNF003 | [k6](https://k6.io) v2.4.0, da Grafana Labs | Tempo de resposta da busca com 20 usuários simultâneos |
-| RNF005 | Script `measure-live-location.mjs` (cliente do Supabase Realtime) e Jest (testes do aplicativo) | Tempo entre atualizações da posição vistas pelo passageiro |
-| RNF006 | Painel do Asaas, banco de dados e logs do Render | Tempo entre o cancelamento e o disparo do estorno |
+| Requisito       | Ferramenta                                                                                      | O que mediu                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| RNF001          | `curl`, `openssl s_client` e [Qualys SSL Labs](https://www.ssllabs.com/ssltest/)                | Redirecionamento para HTTPS, versão do TLS, certificado e nota da configuração |
+| RNF001 e RNF004 | Vitest (testes unitários, de integração e e2e da API)                                           | Regra de redirecionamento, hash bcrypt gravado no banco                        |
+| RNF002          | Vitest (testes de integração do pagamento)                                                      | Até 3 tentativas de 3 segundos na geração do QR code                           |
+| RNF003          | [k6](https://k6.io) v2.4.0, da Grafana Labs                                                     | Tempo de resposta da busca com 20 usuários simultâneos                         |
+| RNF005          | Script `measure-live-location.mjs` (cliente do Supabase Realtime) e Jest (testes do aplicativo) | Tempo entre atualizações da posição vistas pelo passageiro                     |
+| RNF006          | Painel do Asaas, banco de dados e logs do Render                                                | Tempo entre o cancelamento e o disparo do estorno                              |
 
 ### RNF001 - Comunicação via HTTPS/TLS
 
-| **Atributo de Qualidade:** | Segurança |
-| --- | --- |
-| **Requisito de Qualidade** | Toda comunicação entre cliente e servidor deve ocorrer via HTTPS/TLS |
-| **Preocupação:** | Dados de login, tokens e dados pessoais dos estudantes não podem trafegar em texto aberto, onde poderiam ser lidos ou alterados no caminho |
-| **Cenário(s):** | Cenário 1 |
-| **Ambiente:** | API publicada no Render (`unicarona-api.onrender.com`), atrás do proxy TLS da plataforma |
-| **Estímulo:** | Requisição `http://` para uma rota da API |
-| **Mecanismo:** | O Render encerra o TLS e repassa a requisição com o cabeçalho `x-forwarded-proto`. Em produção, a API confia no primeiro proxy (`trust proxy`) e o middleware `httpsRedirect` (`Codigo/api/src/common/https-redirect.ts`) devolve 308 para qualquer requisição que não chegou por HTTPS, exceto `/api/health`, usado pela verificação de saúde da hospedagem. O `helmet` envia o HSTS e a diretiva `upgrade-insecure-requests`. O aplicativo e o site só apontam para a URL `https://` (`eas.json` e variável da Vercel) |
-| **Medida de Resposta:** | Nenhuma requisição atendida sem TLS; conexão com TLS 1.2 ou superior e certificado válido |
+| **Atributo de Qualidade:** | Segurança                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Requisito de Qualidade** | Toda comunicação entre cliente e servidor deve ocorrer via HTTPS/TLS                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Preocupação:**           | Dados de login, tokens e dados pessoais dos estudantes não podem trafegar em texto aberto, onde poderiam ser lidos ou alterados no caminho                                                                                                                                                                                                                                                                                                                                                                               |
+| **Cenário(s):**            | Cenário 1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Ambiente:**              | API publicada no Render (`unicarona-api.onrender.com`), atrás do proxy TLS da plataforma                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Estímulo:**              | Requisição `http://` para uma rota da API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Mecanismo:**             | O Render encerra o TLS e repassa a requisição com o cabeçalho `x-forwarded-proto`. Em produção, a API confia no primeiro proxy (`trust proxy`) e o middleware `httpsRedirect` (`Codigo/api/src/common/https-redirect.ts`) devolve 308 para qualquer requisição que não chegou por HTTPS, exceto `/api/health`, usado pela verificação de saúde da hospedagem. O `helmet` envia o HSTS e a diretiva `upgrade-insecure-requests`. O aplicativo e o site só apontam para a URL `https://` (`eas.json` e variável da Vercel) |
+| **Medida de Resposta:**    | Nenhuma requisição atendida sem TLS; conexão com TLS 1.2 ou superior e certificado válido                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
 **Resultado medido em 02/12/2026**:
 
@@ -63,15 +63,15 @@ Cada requisito segue o formato de cenário de atributo de qualidade do ATAM (atr
 
 ### RNF004 - Senhas com hash bcrypt
 
-| **Atributo de Qualidade:** | Segurança |
-| --- | --- |
-| **Requisito de Qualidade** | As senhas dos usuários devem ser armazenadas com hash bcrypt |
-| **Preocupação:** | Se o banco vazar, as senhas dos estudantes não podem ser recuperadas nem reaproveitadas em outros serviços |
-| **Cenário(s):** | Cenário 3 |
-| **Ambiente:** | API em teste automatizado, com o mesmo código publicado |
-| **Estímulo:** | Cadastro de usuário e login |
-| **Mecanismo:** | O `PasswordHasher` (`Codigo/api/src/users/password-hasher.ts`) gera o hash com `bcrypt.hash` e custo 12 e valida com `bcrypt.compare`. A coluna guarda só o hash (`password_hash`). No login de e-mail inexistente, o bcrypt roda contra um hash falso, para o tempo de resposta não revelar quem tem conta |
-| **Medida de Resposta:** | Hash no formato `$2b$12$...`, salt aleatório e senha original nunca gravada |
+| **Atributo de Qualidade:** | Segurança                                                                                                                                                                                                                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Requisito de Qualidade** | As senhas dos usuários devem ser armazenadas com hash bcrypt                                                                                                                                                                                                                                                |
+| **Preocupação:**           | Se o banco vazar, as senhas dos estudantes não podem ser recuperadas nem reaproveitadas em outros serviços                                                                                                                                                                                                  |
+| **Cenário(s):**            | Cenário 3                                                                                                                                                                                                                                                                                                   |
+| **Ambiente:**              | API em teste automatizado, com o mesmo código publicado                                                                                                                                                                                                                                                     |
+| **Estímulo:**              | Cadastro de usuário e login                                                                                                                                                                                                                                                                                 |
+| **Mecanismo:**             | O `PasswordHasher` (`Codigo/api/src/users/password-hasher.ts`) gera o hash com `bcrypt.hash` e custo 12 e valida com `bcrypt.compare`. A coluna guarda só o hash (`password_hash`). No login de e-mail inexistente, o bcrypt roda contra um hash falso, para o tempo de resposta não revelar quem tem conta |
+| **Medida de Resposta:**    | Hash no formato `$2b$12$...`, salt aleatório e senha original nunca gravada                                                                                                                                                                                                                                 |
 
 **Resultado**:
 
@@ -87,26 +87,26 @@ Cada requisito segue o formato de cenário de atributo de qualidade do ATAM (atr
 
 ### RNF005 - Localização em tempo real em até 10 segundos
 
-| **Atributo de Qualidade:** | Desempenho |
-| --- | --- |
-| **Requisito de Qualidade** | A localização em tempo real deve ser atualizada em no máximo 10 segundos |
-| **Preocupação:** | O passageiro precisa ver o motorista chegando com atraso pequeno, para saber a hora de ir ao ponto de embarque |
-| **Cenário(s):** | Cenário 4 |
-| **Ambiente:** | API rodando na máquina local, ligada ao banco e ao canal Realtime do Supabase do projeto. Uma carona de teste em andamento, com um motorista e um passageiro aprovado |
-| **Estímulo:** | O motorista envia a posição a cada 5 segundos, como o aplicativo faz, durante 2 minutos, enquanto o passageiro acompanha a corrida inscrito no canal Realtime |
-| **Mecanismo:** | O aplicativo do motorista lê o GPS a cada 5 segundos (`SEND_INTERVAL_MS = 5_000`, `timeInterval` do `expo-location`) e envia a posição à API, inclusive com o app minimizado, por um serviço Android em segundo plano (`background-location.ts`). A API grava a posição e a publica no canal Realtime da corrida (`location-broadcaster.ts`). O passageiro recebe a posição por esse canal sem precisar recarregar; sem o Realtime, a tela consulta a API a cada 5 segundos |
-| **Medida de Resposta:** | Intervalo entre duas atualizações vistas pelo passageiro menor ou igual a 10 segundos |
+| **Atributo de Qualidade:** | Desempenho                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Requisito de Qualidade** | A localização em tempo real deve ser atualizada em no máximo 10 segundos                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Preocupação:**           | O passageiro precisa ver o motorista chegando com atraso pequeno, para saber a hora de ir ao ponto de embarque                                                                                                                                                                                                                                                                                                                                                              |
+| **Cenário(s):**            | Cenário 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Ambiente:**              | API rodando na máquina local, ligada ao banco e ao canal Realtime do Supabase do projeto. Uma carona de teste em andamento, com um motorista e um passageiro aprovado                                                                                                                                                                                                                                                                                                       |
+| **Estímulo:**              | O motorista envia a posição a cada 5 segundos, como o aplicativo faz, durante 2 minutos, enquanto o passageiro acompanha a corrida inscrito no canal Realtime                                                                                                                                                                                                                                                                                                               |
+| **Mecanismo:**             | O aplicativo do motorista lê o GPS a cada 5 segundos (`SEND_INTERVAL_MS = 5_000`, `timeInterval` do `expo-location`) e envia a posição à API, inclusive com o app minimizado, por um serviço Android em segundo plano (`background-location.ts`). A API grava a posição e a publica no canal Realtime da corrida (`location-broadcaster.ts`). O passageiro recebe a posição por esse canal sem precisar recarregar; sem o Realtime, a tela consulta a API a cada 5 segundos |
+| **Medida de Resposta:**    | Intervalo entre duas atualizações vistas pelo passageiro menor ou igual a 10 segundos                                                                                                                                                                                                                                                                                                                                                                                       |
 
 **Ferramenta:** script de medição `Codigo/api/scripts/measure-live-location.mjs`. Ele faz o papel do motorista, chamando `POST /api/rides/:id/locations` a cada 5 segundos, e o do passageiro, usando o mesmo cliente `@supabase/supabase-js` do aplicativo para se inscrever no canal devolvido por `GET /api/rides/:id/tracking`. Para cada posição, registra o horário do envio e o horário em que ela chega ao passageiro.
 
 **Resultado medido em 02/12/2026**:
 
-| Medida | Esperado | Medido |
-| --- | --- | --- |
-| Intervalo entre duas atualizações vistas pelo passageiro | até 10.000 ms | média de **4.992 ms**, máximo de **5.195 ms** |
-| Tempo do envio do motorista até a chegada ao passageiro | | média de 508 ms, p95 de 705 ms, máximo de 863 ms |
-| Tempo de resposta da API ao envio | | média de 428 ms, máximo de 781 ms |
-| Posições perdidas | 0 | **0** de 24 |
+| Medida                                                   | Esperado      | Medido                                           |
+| -------------------------------------------------------- | ------------- | ------------------------------------------------ |
+| Intervalo entre duas atualizações vistas pelo passageiro | até 10.000 ms | média de **4.992 ms**, máximo de **5.195 ms**    |
+| Tempo do envio do motorista até a chegada ao passageiro  |               | média de 508 ms, p95 de 705 ms, máximo de 863 ms |
+| Tempo de resposta da API ao envio                        |               | média de 428 ms, máximo de 781 ms                |
+| Posições perdidas                                        | 0             | **0** de 24                                      |
 
 - O passageiro recebeu todas as 24 posições, com no máximo 5,2 segundos entre uma e outra, cerca de metade do limite. O requisito RNF005 foi **cumprido** no ambiente medido.
 - O intervalo é dominado pelo envio a cada 5 segundos. A entrega em si (API, banco e Realtime) leva menos de 1 segundo.
@@ -115,10 +115,10 @@ Cada requisito segue o formato de cenário de atributo de qualidade do ATAM (atr
 
 **Medição ponta a ponta em 03/12/2026**: para cobrir o trecho que a medição anterior deixou de fora, a corrida rodou com os aplicativos de verdade e a API publicada no Render. O motorista usou o aplicativo 0.6.0 num emulador Android, com o GPS do emulador percorrendo o trajeto da carona a cada segundo (`adb emu geo fix`); o passageiro acompanhou a corrida no aplicativo 0.6.0 num celular Android. Ao mesmo tempo, o script de medição, sem `DRIVER_TOKEN`, entrou no canal Realtime com o token do passageiro e só registrou a chegada de cada posição, por 2 minutos.
 
-| Medida | Esperado | Medido |
-| --- | --- | --- |
+| Medida                                                   | Esperado      | Medido                                                         |
+| -------------------------------------------------------- | ------------- | -------------------------------------------------------------- |
 | Intervalo entre duas atualizações vistas pelo passageiro | até 10.000 ms | média de **5.177 ms**, p95 de 5.794 ms, máximo de **5.839 ms** |
-| Posições recebidas em 2 minutos | | **24** |
+| Posições recebidas em 2 minutos                          |               | **24**                                                         |
 
 - Com leitura do GPS no aparelho, envio pela rede até o Render, gravação no banco e entrega pelo Realtime, a posição chegou ao passageiro no máximo 5,8 segundos depois da anterior. O requisito RNF005 foi **cumprido** de ponta a ponta.
 - O tempo entre a gravação no banco e a chegada ao passageiro não entra na tabela: ele compara o relógio do servidor com o do computador da medição, que diferem em cerca de 1 segundo.
@@ -138,30 +138,30 @@ Gráfico montado a partir dos dados da medição de 02/12/2026 (o script de medi
 
 ### RNF003 - Tempo de resposta da busca com 20 usuários
 
-| **Atributo de Qualidade:** | Desempenho |
-| --- | --- |
-| **Requisito de Qualidade** | Tempo de resposta médio inferior a 3 segundos com pelo menos 20 usuários simultâneos |
-| **Preocupação:** | A busca deve continuar rápida nos horários de pico das aulas, quando muitos estudantes procuram carona ao mesmo tempo |
-| **Cenário(s):** | Cenário 2 |
-| **Ambiente:** | API rodando na máquina local, ligada ao banco Postgres do Supabase do projeto, com 200 caronas de teste no trajeto buscado. Uma segunda rodada usou o banco PGlite em memória, com 2.000 caronas, para o teste automatizado |
-| **Estímulo:** | 20 usuários autenticados, cada um com o próprio token, chamando `GET /api/rides/search` sem pausa, ao mesmo tempo, por 60 segundos |
-| **Mecanismo:** | A busca é uma única consulta geoespacial no PostGIS (`ST_DWithin` em torno da origem e do destino), com índices GiST nas duas colunas de localização e limite de 50 resultados |
-| **Medida de Resposta:** | Tempo médio de resposta abaixo de 3 segundos e nenhuma resposta de erro |
+| **Atributo de Qualidade:** | Desempenho                                                                                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Requisito de Qualidade** | Tempo de resposta médio inferior a 3 segundos com pelo menos 20 usuários simultâneos                                                                                                                                        |
+| **Preocupação:**           | A busca deve continuar rápida nos horários de pico das aulas, quando muitos estudantes procuram carona ao mesmo tempo                                                                                                       |
+| **Cenário(s):**            | Cenário 2                                                                                                                                                                                                                   |
+| **Ambiente:**              | API rodando na máquina local, ligada ao banco Postgres do Supabase do projeto, com 200 caronas de teste no trajeto buscado. Uma segunda rodada usou o banco PGlite em memória, com 2.000 caronas, para o teste automatizado |
+| **Estímulo:**              | 20 usuários autenticados, cada um com o próprio token, chamando `GET /api/rides/search` sem pausa, ao mesmo tempo, por 60 segundos                                                                                          |
+| **Mecanismo:**             | A busca é uma única consulta geoespacial no PostGIS (`ST_DWithin` em torno da origem e do destino), com índices GiST nas duas colunas de localização e limite de 50 resultados                                              |
+| **Medida de Resposta:**    | Tempo médio de resposta abaixo de 3 segundos e nenhuma resposta de erro                                                                                                                                                     |
 
 **Ferramenta:** [k6](https://k6.io) v2.4.0 (Grafana Labs, gratuito e de código aberto), cenário `constant-vus` com 20 usuários virtuais por 60 segundos. O k6 reprova a execução se algum limite for ultrapassado: tempo médio (`http_req_duration avg<3000`), taxa de erro (`http_req_failed rate==0`) e verificações de cada resposta (status `200` e lista de caronas não vazia).
 
 **Resultado medido em 02/12/2026 com o banco do Supabase**:
 
-| Medida | Esperado | Medido |
-| --- | --- | --- |
-| Tempo médio de resposta | menor que 3.000 ms | **296 ms** |
-| Mediana | | 292 ms |
-| Percentil 90 | | 322 ms |
-| Percentil 95 | | 338 ms |
-| Percentil 99 | | 392 ms |
-| Máximo | | 739 ms |
-| Requisições com erro | 0 | **0** de 4.031 (67 por segundo) |
-| Verificações aprovadas | 100% | 8.062 de 8.062 |
+| Medida                  | Esperado           | Medido                          |
+| ----------------------- | ------------------ | ------------------------------- |
+| Tempo médio de resposta | menor que 3.000 ms | **296 ms**                      |
+| Mediana                 |                    | 292 ms                          |
+| Percentil 90            |                    | 322 ms                          |
+| Percentil 95            |                    | 338 ms                          |
+| Percentil 99            |                    | 392 ms                          |
+| Máximo                  |                    | 739 ms                          |
+| Requisições com erro    | 0                  | **0** de 4.031 (67 por segundo) |
+| Verificações aprovadas  | 100%               | 8.062 de 8.062                  |
 
 - O tempo médio ficou em **10% do limite** de 3 segundos e nem a pior requisição chegou a 0,8 segundo. Os três limites do k6 foram respeitados e o requisito RNF003 foi **cumprido**.
 - Cada requisição já inclui a ida e volta da API até o banco do Supabase pela internet. Fica de fora só o trecho entre o celular e o Render.
@@ -172,18 +172,18 @@ Saída do k6 no terminal ao fim da execução, com os três limites aprovados:
 
 Métricas principais do resumo do k6:
 
-| Métrica do k6 | O que significa | Valor |
-| --- | --- | --- |
-| `http_req_duration` | Tempo total de cada requisição, do envio ao fim da resposta. É a métrica do RNF003 | média 296 ms, mediana 291 ms, p95 337 ms, máximo 738 ms |
-| `http_req_waiting` | Tempo esperando a API processar e começar a responder (busca no banco incluída) | média 296 ms, praticamente todo o tempo da requisição |
-| `http_req_sending` e `http_req_receiving` | Tempo para enviar o pedido e baixar a resposta | menos de 1 ms em média |
-| `http_req_blocked`, `http_req_connecting` e `http_req_tls_handshaking` | Espera por conexão livre, abertura da conexão e negociação TLS | perto de 0, porque a conexão é reaproveitada e o teste local é sem TLS |
-| `iteration_duration` | Tempo de uma rodada completa de cada usuário virtual (uma busca e as verificações) | média 298 ms |
-| `http_reqs` e `iterations` | Quantidade de requisições feitas | 4.031, cerca de 67 por segundo |
-| `data_received` e `data_sent` | Volume de dados baixados e enviados | 156 MB recebidos, 2,16 MB enviados |
-| `checks` | Porcentagem das verificações aprovadas (status 200 e lista de caronas não vazia) | 100% |
-| `http_req_failed` | Porcentagem de requisições com erro | 0% |
-| `vus` e `vus_max` | Usuários virtuais simultâneos | 20 |
+| Métrica do k6                                                          | O que significa                                                                    | Valor                                                                  |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `http_req_duration`                                                    | Tempo total de cada requisição, do envio ao fim da resposta. É a métrica do RNF003 | média 296 ms, mediana 291 ms, p95 337 ms, máximo 738 ms                |
+| `http_req_waiting`                                                     | Tempo esperando a API processar e começar a responder (busca no banco incluída)    | média 296 ms, praticamente todo o tempo da requisição                  |
+| `http_req_sending` e `http_req_receiving`                              | Tempo para enviar o pedido e baixar a resposta                                     | menos de 1 ms em média                                                 |
+| `http_req_blocked`, `http_req_connecting` e `http_req_tls_handshaking` | Espera por conexão livre, abertura da conexão e negociação TLS                     | perto de 0, porque a conexão é reaproveitada e o teste local é sem TLS |
+| `iteration_duration`                                                   | Tempo de uma rodada completa de cada usuário virtual (uma busca e as verificações) | média 298 ms                                                           |
+| `http_reqs` e `iterations`                                             | Quantidade de requisições feitas                                                   | 4.031, cerca de 67 por segundo                                         |
+| `data_received` e `data_sent`                                          | Volume de dados baixados e enviados                                                | 156 MB recebidos, 2,16 MB enviados                                     |
+| `checks`                                                               | Porcentagem das verificações aprovadas (status 200 e lista de caronas não vazia)   | 100%                                                                   |
+| `http_req_failed`                                                      | Porcentagem de requisições com erro                                                | 0%                                                                     |
+| `vus` e `vus_max`                                                      | Usuários virtuais simultâneos                                                      | 20                                                                     |
 
 Nas colunas, `avg` é a média, `med` a mediana, `min` e `max` o menor e o maior valor, e `p90`, `p95` e `p99` o tempo abaixo do qual ficaram 90%, 95% e 99% das requisições.
 
@@ -226,15 +226,15 @@ Esta seção registra o teste ponta a ponta do pagamento PIX e do estorno autom�
 
 ### Avaliação
 
-| **Atributo de Qualidade:** | Confiabilidade e desempenho |
-| --- | --- |
-| **Requisito de Qualidade** | RNF002: até 3 tentativas com limite de 3 segundos cada. RNF006: chamada de estorno disparada em até 2 minutos após o cancelamento |
-| **Preocupação:** | O dinheiro do passageiro não pode se perder: a cobrança precisa resistir a falhas do gateway e o estorno precisa sair sozinho e rápido |
-| **Cenário(s):** | Cenários 5 e 6 |
-| **Ambiente:** | API no Render, banco no Supabase, fila no CloudAMQP, Asaas em sandbox, aplicativo Android de desenvolvimento |
-| **Estímulo (RNF006):** | A passageira, depois de pagar o PIX, cancela a solicitação no aplicativo |
-| **Mecanismo:** | O cancelamento marca o pagamento como `refund_pending` e publica o evento `payments.refund`. O consumidor do worker de eventos chama o estorno no Asaas. Um mecanismo de segurança do Asaas valida cada estorno por webhook (`POST /api/payments/webhooks/asaas/authorizations`), que a API aprova quando o valor corresponde a um estorno pedido pela plataforma. O agendador republica o evento se ele se perder |
-| **Medida de Resposta:** | RNF006: chamada de estorno em até 2 minutos. RNF002: até 3 tentativas de no máximo 3 segundos |
+| **Atributo de Qualidade:** | Confiabilidade e desempenho                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Requisito de Qualidade** | RNF002: até 3 tentativas com limite de 3 segundos cada. RNF006: chamada de estorno disparada em até 2 minutos após o cancelamento                                                                                                                                                                                                                                                                                  |
+| **Preocupação:**           | O dinheiro do passageiro não pode se perder: a cobrança precisa resistir a falhas do gateway e o estorno precisa sair sozinho e rápido                                                                                                                                                                                                                                                                             |
+| **Cenário(s):**            | Cenários 5 e 6                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Ambiente:**              | API no Render, banco no Supabase, fila no CloudAMQP, Asaas em sandbox, aplicativo Android de desenvolvimento                                                                                                                                                                                                                                                                                                       |
+| **Estímulo (RNF006):**     | A passageira, depois de pagar o PIX, cancela a solicitação no aplicativo                                                                                                                                                                                                                                                                                                                                           |
+| **Mecanismo:**             | O cancelamento marca o pagamento como `refund_pending` e publica o evento `payments.refund`. O consumidor do worker de eventos chama o estorno no Asaas. Um mecanismo de segurança do Asaas valida cada estorno por webhook (`POST /api/payments/webhooks/asaas/authorizations`), que a API aprova quando o valor corresponde a um estorno pedido pela plataforma. O agendador republica o evento se ele se perder |
+| **Medida de Resposta:**    | RNF006: chamada de estorno em até 2 minutos. RNF002: até 3 tentativas de no máximo 3 segundos                                                                                                                                                                                                                                                                                                                      |
 
 **Considerações sobre a arquitetura:**
 
@@ -246,15 +246,15 @@ Esta seção registra o teste ponta a ponta do pagamento PIX e do estorno autom�
 
 Solicitação `cd53c302-3b62-4e44-9069-bf27e2b8c5f5`, cobrança `pay_trw9qq08ezv9lpta`, valor de R$ 6,00. Horários de Brasília (UTC-3).
 
-| Etapa | Horário | Fonte |
-| --- | --- | --- |
-| Aprovação do motorista e geração do QR code | 14:37:56 | Banco (`responded_at`) e Asaas |
-| Pagamento do PIX por outra conta do sandbox | 14:41:14 | Comprovante Pix do Asaas |
-| Cancelamento da solicitação pela passageira | 14:41:39 | Banco (`refund_requested_at`) |
-| Estorno criado no Asaas (chamada disparada) | 14:41:41 | Asaas (`dateCreated` do estorno) |
+| Etapa                                         | Horário           | Fonte                                                                                           |
+| --------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| Aprovação do motorista e geração do QR code   | 14:37:56          | Banco (`responded_at`) e Asaas                                                                  |
+| Pagamento do PIX por outra conta do sandbox   | 14:41:14          | Comprovante Pix do Asaas                                                                        |
+| Cancelamento da solicitação pela passageira   | 14:41:39          | Banco (`refund_requested_at`)                                                                   |
+| Estorno criado no Asaas (chamada disparada)   | 14:41:41          | Asaas (`dateCreated` do estorno)                                                                |
 | Autorização do estorno pelo webhook do Render | cerca de 14:41:45 | Logs das autorizações do Asaas e log do Render (`Critical action PIX_REFUND value=6: APPROVED`) |
-| Devolução concluída pelo Asaas (`DONE`) | 14:42:26 | Asaas (`effectiveDate`) e comprovante Pix |
-| Cobrança marcada como `refunded` | 14:42:29 | Banco (`refunded_at`) |
+| Devolução concluída pelo Asaas (`DONE`)       | 14:42:26          | Asaas (`effectiveDate`) e comprovante Pix                                                       |
+| Cobrança marcada como `refunded`              | 14:42:29          | Banco (`refunded_at`)                                                                           |
 
 - **Disparo do estorno:** cerca de **2 segundos** após o cancelamento, contra o limite de 2 minutos (1,7% do limite). O requisito RNF006 foi **cumprido**.
 - **Devolução completa:** 47 segundos após o cancelamento, sem nenhuma ação manual no painel do Asaas. O comprovante Pix mostra a devolução de R$ 6,00 da conta da plataforma para a conta pagadora às 14:42:26.

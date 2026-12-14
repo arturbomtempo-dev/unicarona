@@ -72,13 +72,13 @@ Foram utilizadas na avaliação as seguintes heurísticas:
 
 Na segunda reavaliação do protótipo foram identificados cinco problemas de usabilidade. Após novas alterações nas interfaces, todos eles foram corrigidos e, por isso, não há problemas ativos no momento. Os detalhes de cada correção estão registrados na [seção 4.6](#46-problemas-da-segunda-reavaliacao-corrigidos).
 
-| # | Problema / Título | Severidade | Heurísticas Violadas | Situação | Acesso Rápido |
-|---|---|---|---|:---:|:---:|
-| **01** | Publicação de carona disponível sem carteira digital criada | Grande | 5 | Corrigido | [Ver Detalhes](#problem-01) |
-| **02** | Ação de concluir viagem disponível enquanto a carona aguarda início | Grande | 1, 5 | Corrigido | [Ver Detalhes](#problem-02) |
-| **03** | Informações de origem e destino truncadas em telas Mobile | Pequeno | 6, 8 | Corrigido | [Ver Detalhes](#problem-03) |
-| **04** | Ausência de recuperação de senha na tela de login | Grande | 3, 9, 10 | Corrigido | [Ver Detalhes](#problem-04) |
-| **05** | Estado da carona pouco orientado à ação na busca do passageiro | Pequeno | 1, 2 | Corrigido | [Ver Detalhes](#problem-05) |
+| #      | Problema / Título                                                   | Severidade | Heurísticas Violadas | Situação  |        Acesso Rápido        |
+| ------ | ------------------------------------------------------------------- | ---------- | -------------------- | :-------: | :-------------------------: |
+| **01** | Publicação de carona disponível sem carteira digital criada         | Grande     | 5                    | Corrigido | [Ver Detalhes](#problem-01) |
+| **02** | Ação de concluir viagem disponível enquanto a carona aguarda início | Grande     | 1, 5                 | Corrigido | [Ver Detalhes](#problem-02) |
+| **03** | Informações de origem e destino truncadas em telas Mobile           | Pequeno    | 6, 8                 | Corrigido | [Ver Detalhes](#problem-03) |
+| **04** | Ausência de recuperação de senha na tela de login                   | Grande     | 3, 9, 10             | Corrigido | [Ver Detalhes](#problem-04) |
+| **05** | Estado da carona pouco orientado à ação na busca do passageiro      | Pequeno    | 1, 2                 | Corrigido | [Ver Detalhes](#problem-05) |
 
 ---
 
@@ -174,15 +174,15 @@ Os problemas abaixo foram identificados na segunda reavaliação e corrigidos na
 
 #### Problema 01 - Publicação de carona disponível sem carteira digital criada
 
-| Campo | Detalhes |
-|---|---|
-| **Avaliador** | Sthel Torres |
-| **Atividade** | Publicação de uma carona como motorista |
-| **Problema identificado** | A tela informava que o motorista precisava criar uma carteira digital e ter os documentos verificados antes de publicar caronas, mas o formulário continuava disponível e o botão "Publicar carona" permanecia habilitado. |
-| **Heurística(s) violada(s)** | 5. Prevenção de erros |
-| **Severidade** | Grande |
-| **Local** | Tela "Oferecer carona" sem carteira digital - Mobile |
-| **Correção realizada** | Enquanto a carteira não está criada, os campos do formulário aparecem desabilitados e o botão "Publicar carona" foi substituído pela ação "Criar carteira". Abaixo do botão, a interface informa que a publicação de caronas será liberada após a verificação da carteira. |
+| Campo                        | Detalhes                                                                                                                                                                                                                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Avaliador**                | Sthel Torres                                                                                                                                                                                                                                                               |
+| **Atividade**                | Publicação de uma carona como motorista                                                                                                                                                                                                                                    |
+| **Problema identificado**    | A tela informava que o motorista precisava criar uma carteira digital e ter os documentos verificados antes de publicar caronas, mas o formulário continuava disponível e o botão "Publicar carona" permanecia habilitado.                                                 |
+| **Heurística(s) violada(s)** | 5. Prevenção de erros                                                                                                                                                                                                                                                      |
+| **Severidade**               | Grande                                                                                                                                                                                                                                                                     |
+| **Local**                    | Tela "Oferecer carona" sem carteira digital - Mobile                                                                                                                                                                                                                       |
+| **Correção realizada**       | Enquanto a carteira não está criada, os campos do formulário aparecem desabilitados e o botão "Publicar carona" foi substituído pela ação "Criar carteira". Abaixo do botão, a interface informa que a publicação de caronas será liberada após a verificação da carteira. |
 
 ##### Evidência da correção
 
@@ -196,15 +196,15 @@ Os problemas abaixo foram identificados na segunda reavaliação e corrigidos na
 
 #### Problema 02 - Ação de concluir viagem disponível enquanto a carona aguarda início
 
-| Campo | Detalhes |
-|---|---|
-| **Avaliador** | Sthel Torres |
-| **Atividade** | Gerenciamento de uma carona publicada |
-| **Problema identificado** | Uma carona com o estado "Aguardando início" exibia, ao mesmo tempo, a ação "Concluir viagem", misturando ações de etapas diferentes do fluxo. |
-| **Heurística(s) violada(s)** | 1. Visibilidade do estado do sistema<br>5. Prevenção de erros |
-| **Severidade** | Grande |
-| **Local** | Tela "Oferecer carona" - caronas publicadas - Mobile |
-| **Correção realizada** | As ações agora acompanham o estado da carona. Em "Aguardando início", são exibidas apenas as ações "Iniciar viagem", "Editar" e "Cancelar". Em "Em andamento", aparece somente "Concluir viagem", com a orientação "Viagem em andamento. Conclua ao chegar ao destino". Após a conclusão, o card passa para o estado "Concluída" e exibe uma mensagem de confirmação. |
+| Campo                        | Detalhes                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Avaliador**                | Sthel Torres                                                                                                                                                                                                                                                                                                                                                          |
+| **Atividade**                | Gerenciamento de uma carona publicada                                                                                                                                                                                                                                                                                                                                 |
+| **Problema identificado**    | Uma carona com o estado "Aguardando início" exibia, ao mesmo tempo, a ação "Concluir viagem", misturando ações de etapas diferentes do fluxo.                                                                                                                                                                                                                         |
+| **Heurística(s) violada(s)** | 1. Visibilidade do estado do sistema<br>5. Prevenção de erros                                                                                                                                                                                                                                                                                                         |
+| **Severidade**               | Grande                                                                                                                                                                                                                                                                                                                                                                |
+| **Local**                    | Tela "Oferecer carona" - caronas publicadas - Mobile                                                                                                                                                                                                                                                                                                                  |
+| **Correção realizada**       | As ações agora acompanham o estado da carona. Em "Aguardando início", são exibidas apenas as ações "Iniciar viagem", "Editar" e "Cancelar". Em "Em andamento", aparece somente "Concluir viagem", com a orientação "Viagem em andamento. Conclua ao chegar ao destino". Após a conclusão, o card passa para o estado "Concluída" e exibe uma mensagem de confirmação. |
 
 ##### Evidências da correção
 
@@ -222,15 +222,15 @@ Os problemas abaixo foram identificados na segunda reavaliação e corrigidos na
 
 #### Problema 03 - Informações de origem e destino truncadas em telas Mobile
 
-| Campo | Detalhes |
-|---|---|
-| **Avaliador** | Sthel Torres |
-| **Atividade** | Busca e identificação de uma carona |
-| **Problema identificado** | Em algumas telas Mobile, origem e destino eram cortados por falta de espaço, tanto no campo de busca quanto nos cards de trajeto. |
-| **Heurística(s) violada(s)** | 6. Reconhecimento em vez de memorização<br>8. Projeto estético e minimalista |
-| **Severidade** | Pequeno |
-| **Local** | Busca de caronas e cards de trajetos - Mobile |
-| **Correção realizada** | Os campos de origem e destino passaram a quebrar o texto em mais de uma linha, exibindo o endereço completo, como "PUC Minas - Campus Coração Eucarístico". Nos cards, origem e destino são apresentados em linhas separadas e identificados por rótulos. |
+| Campo                        | Detalhes                                                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Avaliador**                | Sthel Torres                                                                                                                                                                                                                                              |
+| **Atividade**                | Busca e identificação de uma carona                                                                                                                                                                                                                       |
+| **Problema identificado**    | Em algumas telas Mobile, origem e destino eram cortados por falta de espaço, tanto no campo de busca quanto nos cards de trajeto.                                                                                                                         |
+| **Heurística(s) violada(s)** | 6. Reconhecimento em vez de memorização<br>8. Projeto estético e minimalista                                                                                                                                                                              |
+| **Severidade**               | Pequeno                                                                                                                                                                                                                                                   |
+| **Local**                    | Busca de caronas e cards de trajetos - Mobile                                                                                                                                                                                                             |
+| **Correção realizada**       | Os campos de origem e destino passaram a quebrar o texto em mais de uma linha, exibindo o endereço completo, como "PUC Minas - Campus Coração Eucarístico". Nos cards, origem e destino são apresentados em linhas separadas e identificados por rótulos. |
 
 ##### Evidências da correção
 
@@ -246,15 +246,15 @@ Os problemas abaixo foram identificados na segunda reavaliação e corrigidos na
 
 #### Problema 04 - Ausência de recuperação de senha na tela de login
 
-| Campo | Detalhes |
-|---|---|
-| **Avaliador** | Sthel Torres |
-| **Atividade** | Acesso à conta |
-| **Problema identificado** | A tela de login não apresentava uma opção de recuperação de senha, deixando o usuário sem uma forma de recuperar o acesso à conta. |
-| **Heurística(s) violada(s)** | 3. Controle e liberdade do usuário<br>9. Apoio ao reconhecimento, diagnóstico e recuperação de erros<br>10. Ajuda e documentação |
-| **Severidade** | Grande |
-| **Local** | Tela de login - Mobile e Web |
-| **Correção realizada** | Foi adicionada a opção "Esqueci minha senha" ao lado do campo de senha, nas versões Mobile e Web. Ela abre um fluxo em que o usuário informa o e-mail acadêmico e recebe um link de recuperação. A tela de confirmação informa o e-mail de destino e a validade do link, orienta a verificar a caixa de spam e oferece as ações "Voltar ao login" e "Reenviar e-mail". |
+| Campo                        | Detalhes                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Avaliador**                | Sthel Torres                                                                                                                                                                                                                                                                                                                                                           |
+| **Atividade**                | Acesso à conta                                                                                                                                                                                                                                                                                                                                                         |
+| **Problema identificado**    | A tela de login não apresentava uma opção de recuperação de senha, deixando o usuário sem uma forma de recuperar o acesso à conta.                                                                                                                                                                                                                                     |
+| **Heurística(s) violada(s)** | 3. Controle e liberdade do usuário<br>9. Apoio ao reconhecimento, diagnóstico e recuperação de erros<br>10. Ajuda e documentação                                                                                                                                                                                                                                       |
+| **Severidade**               | Grande                                                                                                                                                                                                                                                                                                                                                                 |
+| **Local**                    | Tela de login - Mobile e Web                                                                                                                                                                                                                                                                                                                                           |
+| **Correção realizada**       | Foi adicionada a opção "Esqueci minha senha" ao lado do campo de senha, nas versões Mobile e Web. Ela abre um fluxo em que o usuário informa o e-mail acadêmico e recebe um link de recuperação. A tela de confirmação informa o e-mail de destino e a validade do link, orienta a verificar a caixa de spam e oferece as ações "Voltar ao login" e "Reenviar e-mail". |
 
 ##### Evidências da correção
 
@@ -274,15 +274,15 @@ Os problemas abaixo foram identificados na segunda reavaliação e corrigidos na
 
 #### Problema 05 - Estado da carona pouco orientado à ação na busca do passageiro
 
-| Campo | Detalhes |
-|---|---|
-| **Avaliador** | Sthel Torres |
-| **Atividade** | Consulta de caronas disponíveis como passageiro |
-| **Problema identificado** | Na área "Disponíveis perto de você", as caronas apareciam com o estado "Aguardando início", que não deixava claro para o passageiro se a carona podia receber solicitações. |
-| **Heurística(s) violada(s)** | 1. Visibilidade do estado do sistema<br>2. Correspondência entre o sistema e o mundo real |
-| **Severidade** | Pequeno |
-| **Local** | Tela "Buscar carona" e página inicial - Mobile |
-| **Correção realizada** | Na perspectiva do passageiro, as caronas agora exibem o estado "Aceitando pedidos", junto com a quantidade de vagas disponíveis. O estado operacional "Aguardando início" permanece apenas na perspectiva do motorista. |
+| Campo                        | Detalhes                                                                                                                                                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Avaliador**                | Sthel Torres                                                                                                                                                                                                            |
+| **Atividade**                | Consulta de caronas disponíveis como passageiro                                                                                                                                                                         |
+| **Problema identificado**    | Na área "Disponíveis perto de você", as caronas apareciam com o estado "Aguardando início", que não deixava claro para o passageiro se a carona podia receber solicitações.                                             |
+| **Heurística(s) violada(s)** | 1. Visibilidade do estado do sistema<br>2. Correspondência entre o sistema e o mundo real                                                                                                                               |
+| **Severidade**               | Pequeno                                                                                                                                                                                                                 |
+| **Local**                    | Tela "Buscar carona" e página inicial - Mobile                                                                                                                                                                          |
+| **Correção realizada**       | Na perspectiva do passageiro, as caronas agora exibem o estado "Aceitando pedidos", junto com a quantidade de vagas disponíveis. O estado operacional "Aguardando início" permanece apenas na perspectiva do motorista. |
 
 ##### Evidências da correção
 
