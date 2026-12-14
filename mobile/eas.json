@@ -1,0 +1,42 @@
+{
+    "cli": {
+        "version": ">= 0.0.0",
+        "appVersionSource": "remote"
+    },
+    "build": {
+        "development": {
+            "developmentClient": true,
+            "distribution": "internal",
+            "environment": "development",
+            "env": {
+                "APP_VARIANT": "development"
+            },
+            "android": {
+                "buildType": "apk"
+            }
+        },
+        "preview": {
+            "distribution": "internal",
+            "autoIncrement": true,
+            "environment": "preview",
+            "env": {
+                "APP_VARIANT": "release",
+                "EXPO_PUBLIC_DEV_TOOLS": "true",
+                "EXPO_PUBLIC_API_URL": "https://unicarona-api.onrender.com/api",
+                "EXPO_PUBLIC_USE_MOCK": "false"
+            },
+            "android": {
+                "buildType": "apk"
+            }
+        },
+        "production": {
+            "autoIncrement": true,
+            "environment": "production",
+            "env": {
+                "APP_VARIANT": "release",
+                "EXPO_PUBLIC_API_URL": "https://unicarona-api.onrender.com/api",
+                "EXPO_PUBLIC_USE_MOCK": "false"
+            }
+        }
+    }
+}

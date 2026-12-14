@@ -1,0 +1,16 @@
+export const HOME_ROUTE = '/inicio';
+export const LOGIN_ROUTE = '/login';
+export const SIGN_UP_ROUTE = '/cadastro';
+export const EDIT_PROFILE_ROUTE = '/perfil/editar';
+export const CHANGE_PASSWORD_ROUTE = '/perfil/senha';
+export const HELP_CENTER_ROUTE = '/ajuda';
+export const WALLET_ROUTE = '/carteira/nova';
+export const TRIPS_ROUTE = '/corrida';
+export const RIDE_HISTORY_ROUTE = '/historico';
+export const METRICS_ROUTE = '/painel';
+export const LOCATION_PERMISSION_ROUTE = '/localizacao';
+export const NOTIFICATIONS_ROUTE = '/notificacoes';
+export const SEARCH_ROUTE = '/buscar';
+export const OFFER_RIDE_ROUTE = '/publicar';
+export const RIDE_REQUESTS_ROUTE = '/solicitacoes';
+export const PROFILE_ROUTE = '/perfil';
