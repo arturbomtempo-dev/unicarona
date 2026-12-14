@@ -106,3 +106,9 @@ _**Abstract**. The daily commute to university weighs on the budget of many stud
 | API hosting         | Render           | https://unicarona-api.onrender.com/api                                                                                        |
 | API documentation   | Swagger          | `http://localhost:8000/api/docs` with the API running locally (disabled in production through the `SWAGGER_ENABLED` variable) |
 | Android app         | Expo (EAS Build) | Internal-distribution APK, built for each release and shared by the team                                                      |
+
+# License
+
+Copyright (c) 2026 Artur Bomtempo Colen, Eduarda Vieira Gonçalves, Eric Gregório Leal, Giuliano Libanio Beghini Percope, Laura Campos Pontara Lopes and Sthel Felipe Torres.
+
+The documentation, diagrams and images in this directory are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE.md). The source code of the project is licensed under the [MIT License](../LICENSE).
