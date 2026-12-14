@@ -1,0 +1,2 @@
+ALTER TYPE "public"."ride_request_notification_type" ADD VALUE 'ride_cancelled_no_show';--> statement-breakpoint
+CREATE INDEX "rides_status_departure_at_index" ON "rides" USING btree ("status","departure_at");

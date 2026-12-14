@@ -1,0 +1,2 @@
+ALTER TYPE "public"."ride_request_notification_type" ADD VALUE 'ride_reminder';--> statement-breakpoint
+ALTER TABLE "notification_outbox" ADD COLUMN "delivered_device_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TYPE "public"."ride_request_notification_type" ADD VALUE 'request_cancelled';

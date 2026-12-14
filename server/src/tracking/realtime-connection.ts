@@ -1,0 +1,1 @@
+export const REALTIME_CONNECTION = Symbol('REALTIME_CONNECTION');
