@@ -43,7 +43,7 @@ Login follows the BFF pattern (the site's server sits between the browser and th
 2. On login, the API returns the tokens in `HttpOnly` cookies, `SameSite=Lax` and `Secure` in production. The page's JavaScript cannot read them, which protects against theft through XSS. No token goes to `localStorage`.
 3. When a page opens, the `auth.global.ts` middleware checks the session on the server (`GET /users/me` with the request cookies). A private page without a session responds with a redirect to `/login?redirect=...`, without sending its HTML. Private page responses carry `Cache-Control: private, no-store`.
 4. The access token lasts 1 hour. Once expired, the client renews it on its own with the refresh token (on the server or in the browser) and repeats the call. If the renewal fails, the user goes back to login with the notice "Sua sessão expirou.".
-5. Every page is private by default. Login, sign-up and the home page use `auth: 'guest'`; the design system uses `auth: 'public'`. See `AGENTS.md`, section "Authentication and private routes".
+5. Every page is private by default. Login, sign-up and the home page use `auth: 'guest'`; the design system uses `auth: 'public'`.
 6. The proxy forwards the visitor's IP to the API with the `NUXT_WEB_PROXY_SECRET` secret (the same as the API's `WEB_PROXY_SECRET`), so the login attempt limit keeps applying per person.
 
 ## Scripts
