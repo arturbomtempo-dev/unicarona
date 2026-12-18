@@ -111,4 +111,4 @@ _**Abstract**. The daily commute to university weighs on the budget of many stud
 
 Copyright (c) 2026 Artur Bomtempo Colen, Eduarda Vieira Gonçalves, Eric Gregório Leal, Giuliano Libanio Beghini Percope, Laura Campos Pontara Lopes and Sthel Felipe Torres.
 
-The documentation, diagrams and images in this directory are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE.md). The source code of the project is licensed under the [MIT License](../LICENSE).
+The documentation, diagrams and images in this directory are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE.md). The source code of the project is licensed under the [MIT License](../LICENSE.md).

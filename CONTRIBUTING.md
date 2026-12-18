@@ -22,7 +22,7 @@ Thank you for your interest in contributing to UniCarona. This guide describes h
 
 ## Branching model
 
-`main` holds the stable version of the project. Every merge into it comes from an approved pull request with passing continuous integration checks.
+`main` holds the stable version of the project. Every merge into it comes from an approved pull request with passing lint, type checks and tests.
 
 ### Branch names
 
@@ -64,11 +64,11 @@ Keep commits atomic: one logical change per commit.
 
 ## Issues
 
-Use the issue templates in `.github/ISSUE_TEMPLATE/` (**Task**, **Bug Report** and **Feature Request**) whenever you open an issue. They keep reports consistent and make work easy to trace.
+When you open an issue, describe what happens, what you expected, the steps to reproduce it and your environment. For feature requests, explain the problem the feature solves.
 
 ## Pull requests
 
-- Fill in the pull request template: what changes, how to test it, and the checklists.
+- Describe what changes and how to test it.
 - Link the related issue. Use `Closes #NN` when the pull request fully resolves it.
 - Describe anything that was removed or moved.
 - Before opening the pull request, run `format:check`, `lint`, `typecheck` and `test` in every project you changed.

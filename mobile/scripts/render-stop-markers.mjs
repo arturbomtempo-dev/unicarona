@@ -1,11 +1,18 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { color } from '../src/theme/tokens.ts';
+
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const tokens = JSON.parse(readFileSync(join(root, '../design-system/tokens.json'), 'utf8')).color;
+const tokens = Object.fromEntries(
+    Object.keys(color.light).map((name) => [
+        name,
+        { light: color.light[name], dark: color.dark[name] },
+    ])
+);
 const scale = 3;
 const size = 32 * scale;
 const browser =

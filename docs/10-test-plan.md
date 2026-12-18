@@ -4,7 +4,7 @@
 
 _Esta seção apresenta o plano de testes do UniCarona: o que é testado, em que nível, com quais ferramentas e em que ambiente, os casos de teste de cada funcionalidade com o teste automatizado que os executa, os resultados da última execução e as lacunas conhecidas._
 
-> **Versão de 09/12/2026.** Cobre os 41 requisitos funcionais da seção 4.1 e os seis requisitos não funcionais da seção 4.2, nas três partes do sistema: a API (back-end), o painel web e o aplicativo Android (front-end). A matriz técnica completa, requisito por arquivo de teste, e o histórico das revisões de cobertura estão em `Codigo/docs/testes.md`.
+> **Versão de 09/12/2026.** Cobre os 41 requisitos funcionais da seção 4.1 e os seis requisitos não funcionais da seção 4.2, nas três partes do sistema: a API (back-end), o painel web e o aplicativo Android (front-end). A matriz de casos de teste, com o teste automatizado que executa cada um, está na seção 10.6.
 
 ## 10.1. Objetivo
 
@@ -65,20 +65,20 @@ Cada teste novo das revisões de cobertura foi conferido com uma **mutação**: 
 
 ### 10.3.3. Como rodar
 
-Em cada projeto (`Codigo/api`, `Codigo/web` ou `Codigo/mobile`):
+Em cada projeto (`server`, `web` ou `mobile`):
 
 ```bash
 npm test           # todos os testes
 npm run test:cov   # os testes com o relatório de cobertura em coverage/index.html
 ```
 
-Para rodar um arquivo só, por exemplo os testes de avaliação da API: `npx vitest run src/ratings` em `Codigo/api`.
+Para rodar um arquivo só, por exemplo os testes de avaliação da API: `npx vitest run src/ratings` em `server`.
 
 ## 10.4. Ambiente e dados de teste
 
-- **Banco:** cada arquivo de integração da API cria um PostgreSQL novo em memória (`Codigo/api/src/testing/test-database.ts`), aplica todas as migrações e apaga tudo ao terminar. Os testes não tocam no banco de produção.
+- **Banco:** cada arquivo de integração da API cria um PostgreSQL novo em memória (`server/src/testing/test-database.ts`), aplica todas as migrações e apaga tudo ao terminar. Os testes não tocam no banco de produção.
 - **Dados:** cada teste cria os próprios usuários, carteiras, caronas e solicitações com dados fictícios (e-mails `.edu.br` inventados, CPFs válidos gerados para teste), então a ordem de execução não importa.
-- **Serviços externos:** o Asaas, o RabbitMQ, o Firebase, o LocationIQ e o Supabase Realtime são substituídos por versões falsas em `Codigo/api/src/testing/`, que permitem simular falhas, demora e respostas fora do comum. Os dois testes de mensageria que usam um RabbitMQ de verdade só rodam com a variável `AMQP_TEST_URL` definida e aparecem como ignorados sem ela.
+- **Serviços externos:** o Asaas, o RabbitMQ, o Firebase, o LocationIQ e o Supabase Realtime são substituídos por versões falsas em `server/src/testing/`, que permitem simular falhas, demora e respostas fora do comum. Os dois testes de mensageria que usam um RabbitMQ de verdade só rodam com a variável `AMQP_TEST_URL` definida e aparecem como ignorados sem ela.
 - **Tempo:** prazos como os 15 minutos do PIX, o lembrete de 10 minutos e o cancelamento por ausência usam um relógio controlado pelo teste, sem esperar o tempo real.
 - **CI:** o GitHub Actions roda `format:check`, `lint`, `typecheck` e `test` de cada projeto alterado a cada push.
 
@@ -97,9 +97,9 @@ Prefixos dos caminhos:
 
 | Prefixo | Caminho              |
 | ------- | -------------------- |
-| `API/`  | `Codigo/api/src/`    |
-| `WEB/`  | `Codigo/web/app/`    |
-| `MOB/`  | `Codigo/mobile/src/` |
+| `API/`  | `server/src/`    |
+| `WEB/`  | `web/app/`    |
+| `MOB/`  | `mobile/src/` |
 
 A coluna **Resultado** traz o resultado na execução da seção 10.7.
 
@@ -278,11 +278,11 @@ A coluna **Resultado** traz o resultado na execução da seção 10.7.
 | ID     | Requisito | Cenário                                    | Resultado esperado                                          | Nível         | Teste automatizado                                                                                                                   | Resultado   |
 | ------ | --------- | ------------------------------------------ | ----------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | CT-106 | RNF001    | Requisição por `http://` em produção       | Redirecionada para `https://`                               | Unitário      | `API/common/https-redirect.spec.ts › redirects in production when the request arrived over http`                                     | Passou      |
-| CT-107 | RNF001    | A API inteira em produção                  | Redireciona para HTTPS e aplica os cabeçalhos de segurança  | Ponta a ponta | `Codigo/api/test/health.e2e-spec.ts › in production, redirects to https when the request arrives over http`                          | Passou      |
+| CT-107 | RNF001    | A API inteira em produção                  | Redireciona para HTTPS e aplica os cabeçalhos de segurança  | Ponta a ponta | `server/test/health.e2e-spec.ts › in production, redirects to https when the request arrives over http`                          | Passou      |
 | CT-108 | RNF002    | Falhas passageiras do Asaas ao gerar o PIX | Até 3 tentativas, recuperando na terceira                   | Integração    | `API/payments/payments.integration.spec.ts › retries the charge up to 3 times and recovers from transient failures`                  | Passou      |
 | CT-109 | RNF002    | Tempo limite de cada tentativa             | No máximo 3 segundos por etapa da cobrança                  | Unitário      | `API/wallets/asaas/http-asaas-gateway.spec.ts › waits at most 3 seconds for each step of the charge and 20 for the other calls`      | Passou      |
 | CT-110 | RNF002    | As 3 tentativas falham                     | A aprovação volta para pendente                             | Integração    | `API/payments/payments.integration.spec.ts › reverts the approval to pending when the charge fails 3 times`                          | Passou      |
-| CT-111 | RNF003    | Busca com 20 usuários simultâneos          | Tempo médio abaixo de 3 segundos                            | Carga         | `Codigo/api/test/load/rides-search.load-spec.ts › runs k6 with ${CONCURRENT_USERS} simultaneous users and stays under the limit`     | Ver seção 9 |
+| CT-111 | RNF003    | Busca com 20 usuários simultâneos          | Tempo médio abaixo de 3 segundos                            | Carga         | `server/test/load/rides-search.load-spec.ts › runs k6 with ${CONCURRENT_USERS} simultaneous users and stays under the limit`     | Ver seção 9 |
 | CT-112 | RNF004    | Senha gravada no cadastro                  | Só o hash bcrypt, nunca a senha                             | Unitário      | `API/users/password-hasher.spec.ts › stores a bcrypt hash with the configured cost, never the password`                              | Passou      |
 | CT-113 | RNF005    | Transmissão da posição demora              | Desiste em 5 segundos para não segurar o envio do motorista | Unitário      | `API/tracking/location-broadcaster.spec.ts › gives up after 5 seconds, so a slow Supabase does not hold the driver request`          | Passou      |
 | CT-114 | RNF006    | Cancelamento de uma solicitação paga       | Evento de estorno publicado na hora, para o worker estornar | Integração    | `API/payments/payments.integration.spec.ts › publishes the refund event right after the passenger cancels and the worker refunds it` | Passou      |
@@ -301,16 +301,16 @@ Execução de referência em 09/12/2026, na `master`, com `npm run test:cov` em 
 
 A cobertura do web conta as bibliotecas, o servidor e também as páginas e os componentes `.vue`. Todos os 114 casos da seção 10.6 passaram nessa execução. Os 2 testes ignorados da API são os de mensageria com um RabbitMQ de verdade, que só rodam com `AMQP_TEST_URL` definida (seção 10.4). O teste de carga (CT-111) não roda no `npm test`: ele exige o k6 e a API no ar, e o resultado medido está na seção 9.2 (tempo médio de 296 ms, contra o limite de 3 segundos).
 
-A evolução da cobertura ao longo do projeto, com as lacunas encontradas e o commit que fechou cada uma, está em `Codigo/docs/testes.md`: a revisão das funcionalidades prioritárias e a das desejáveis.
+A cobertura foi revisada em duas etapas, a das funcionalidades prioritárias e a das desejáveis, e as lacunas encontradas foram fechadas com testes novos.
 
 ## 10.8. Lacunas conhecidas
 
 - **Serviços reais:** as conexões com o Postgres de produção, o Firebase e o Supabase Storage e o início do servidor (`main.ts`) não têm teste automatizado, porque nos testes esses serviços são substituídos por versões falsas. Eles são conferidos no teste manual no celular e com a API publicada.
 - **Comportamento nativo do Android:** a câmera, o GPS real, a entrega das notificações push pelo Firebase e o trabalho em segundo plano do app. Os testes do mobile substituem esses módulos por mocks, e o comportamento real é conferido no celular (seção 8).
-- **Proteções inalcançáveis:** alguns ramos de segurança que o banco ou a rota protegida tornam impossíveis de alcançar pela API ou pela tela, listados com o motivo na seção "Fora da cobertura, de propósito" de `Codigo/docs/testes.md`.
+- **Proteções inalcançáveis:** alguns ramos de segurança que o banco ou a rota protegida tornam impossíveis de alcançar pela API ou pela tela, deixados de fora de propósito, porque não há como exercitá-los pela interface pública.
 
 ## 10.9. Riscos
 
-- **Instabilidade com a máquina carregada:** alguns testes de integração da API que usam o Supertest e os primeiros testes de cada arquivo `*.nuxt.test.ts` do web já falharam por tempo limite com várias suítes rodando ao mesmo tempo. Sozinhos, sempre passam. Os casos estão em "Instabilidades conhecidas" de `Codigo/docs/testes.md`.
+- **Instabilidade com a máquina carregada:** alguns testes de integração da API que usam o Supertest e os primeiros testes de cada arquivo `*.nuxt.test.ts` do web já falharam por tempo limite com várias suítes rodando ao mesmo tempo. Sozinhos, sempre passam. Rodar o arquivo isolado confirma o resultado.
 - **Diferença entre o sandbox e a produção do Asaas:** os testes simulam o Asaas, e o teste real usa o sandbox. A passagem para a produção do Asaas (seção 7 do relatório de encerramento) exige repetir o teste de pagamento e estorno.
 - **Partida a frio do Render:** a primeira requisição depois de um período sem uso pode passar de 30 segundos (seção 9.2). Os testes automatizados não pegam esse atraso, que é tratado no app com um tempo limite maior na aprovação.

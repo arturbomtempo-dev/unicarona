@@ -2,7 +2,7 @@
 
 <table>
   <tr>
-    <td width="800px">
+    <td width="800">
       <div align="justify">
         <b>UniCarona</b> is a carpooling platform built exclusively for university students. Drivers publish rides at a fixed price, passengers search by route and day and request a seat, and the approval generates a <b>PIX</b> charge that is split automatically between driver and platform, with automatic refunds on cancellations. Access is restricted to students with a verified institutional <code>.edu.br</code> email, which makes the community trustworthy and the cost of daily commutes predictable.
         <br /><br />
@@ -11,7 +11,7 @@
     </td>
     <td>
       <div>
-        <img src="./mobile/assets/images/icon.png" alt="UniCarona logo" width="120px"/>
+        <img src="./mobile/assets/images/icon.png" alt="UniCarona logo" width="120"/>
       </div>
     </td>
   </tr>
@@ -60,7 +60,9 @@
 - [Demo](#-demo)
 - [Testing](#-testing)
 - [Documentation](#-documentation)
-- [Author](#-author)
+- [Authors](#-authors)
+  - [Author](#author)
+  - [Collaborators](#collaborators)
 - [Contributing](#-contributing)
 - [Acknowledgements](#-acknowledgements)
 - [License](#-license)
@@ -171,9 +173,9 @@ The main diagrams are part of the architecture document ([modeling](./docs/05-mo
 
 |                  Architecture overview                  |                    Components and deployment                    |
 | :-----------------------------------------------------: | :-------------------------------------------------------------: |
-| <img src="./docs/diagrams/architecture.png" alt="Architecture overview diagram" width="420px"> | <img src="./docs/diagrams/components.png" alt="Components and deployment diagram" width="420px"> |
+| <img src="./docs/diagrams/architecture.png" alt="Architecture overview diagram" width="400"> | <img src="./docs/diagrams/components.png" alt="Components and deployment diagram" width="400"> |
 |                    **Class diagram**                    |                       **Data model (ERD)**                       |
-| <img src="./docs/diagrams/classes.png" alt="Class diagram" width="420px"> | <img src="./docs/diagrams/er.svg" alt="Entity-relationship diagram" width="420px"> |
+| <img src="./docs/diagrams/classes.png" alt="Class diagram" width="400"> | <img src="./docs/diagrams/er.svg" alt="Entity-relationship diagram" width="400"> |
 
 ---
 
@@ -333,11 +335,11 @@ Production environment variables live in each platform's dashboard. Keep the sam
 
 |                                          Driver home                                          |                                        Search results                                         |                                        Seat request                                         |                                         PIX payment                                         |
 | :-------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: |
-| <img src="./docs/images/screenshots/mobile/mobile-home-driver.png" alt="Driver home" width="200px"> | <img src="./docs/images/screenshots/mobile/mobile-search-result.png" alt="Search results" width="200px"> | <img src="./docs/images/screenshots/mobile/mobile-request-seat.png" alt="Seat request" width="200px"> | <img src="./docs/images/screenshots/mobile/mobile-payment-pix.png" alt="PIX payment" width="200px"> |
+| <img src="./docs/images/screenshots/mobile/mobile-home-driver.png" alt="Driver home" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-search-result.png" alt="Search results" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-request-seat.png" alt="Seat request" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-payment-pix.png" alt="PIX payment" width="170"> |
 
 |                                         Request center                                         |                                       Offer a ride                                        |                                        My summary                                         |                                  Trips awaiting payment                                   |
 | :--------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: |
-| <img src="./docs/images/screenshots/mobile/mobile-request-center.png" alt="Request center" width="200px"> | <img src="./docs/images/screenshots/mobile/mobile-offer-ride.png" alt="Offer a ride" width="200px"> | <img src="./docs/images/screenshots/mobile/mobile-my-summary.png" alt="My summary" width="200px"> | <img src="./docs/images/screenshots/mobile/mobile-trips-awaiting-payment.png" alt="Trips awaiting payment" width="200px"> |
+| <img src="./docs/images/screenshots/mobile/mobile-request-center.png" alt="Request center" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-offer-ride.png" alt="Offer a ride" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-my-summary.png" alt="My summary" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-trips-awaiting-payment.png" alt="Trips awaiting payment" width="170"> |
 
 The full set of screens, including the light theme and the wireframes, is in [`docs/images`](./docs/images).
 
@@ -345,9 +347,9 @@ The full set of screens, including the light theme and the wireframes, is in [`d
 
 |                                           Driver home                                           |                                          Ride history                                           |
 | :---------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: |
-| <img src="./docs/images/screenshots/web/11-general/web-home-driver-light.png" alt="Web driver home" width="420px"> | <img src="./docs/images/screenshots/web/09-history/web-history-trips-light.png" alt="Web ride history" width="420px"> |
+| <img src="./docs/images/screenshots/web/11-general/web-home-driver-light.png" alt="Web driver home" width="400"> | <img src="./docs/images/screenshots/web/09-history/web-history-trips-light.png" alt="Web ride history" width="400"> |
 |                                            **Summary**                                           |                                          **Offer a ride**                                          |
-| <img src="./docs/images/screenshots/web/05-dashboards/web-summary-driver-light.png" alt="Web summary" width="420px"> | <img src="./docs/images/screenshots/web/03-ride/web-offer-ride-light.png" alt="Web offer a ride" width="420px"> |
+| <img src="./docs/images/screenshots/web/05-dashboards/web-summary-driver-light.png" alt="Web summary" width="400"> | <img src="./docs/images/screenshots/web/03-ride/web-offer-ride-light.png" alt="Web offer a ride" width="400"> |
 
 ### 💻 API Examples
 
@@ -413,11 +415,25 @@ Static checks, available in every package: `npm run lint`, `npm run typecheck` a
 
 ---
 
-## 👤 Author
+## 👥 Authors
+
+### Author
 
 | 👤 Name | 🖼️ Photo | :octocat: GitHub | 💼 LinkedIn | 📤 Gmail |
 | ------- | -------- | ---------------- | ----------- | -------- |
-| Artur Bomtempo Colen | <div align="center"><img src="https://avatars.githubusercontent.com/u/96635074?v=4" width="70px" height="70px" alt="Artur Bomtempo Colen"></div> | <div align="center"><a href="https://github.com/arturbomtempo-dev"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50px" height="50px" alt="GitHub"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/artur-bomtempo/"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/linkedin.png" width="50px" height="50px" alt="LinkedIn"></a></div> | <div align="center"><a href="mailto:arturbcolen@gmail.com"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/gmail.png" width="50px" height="50px" alt="Gmail"></a></div> |
+| Artur Bomtempo Colen | <div align="center"><img src="https://avatars.githubusercontent.com/u/96635074?v=4" width="70" alt="Artur Bomtempo Colen"></div> | <div align="center"><a href="https://github.com/arturbomtempo-dev"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/artur-bomtempo/"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/linkedin.png" width="50" alt="LinkedIn"></a></div> | <div align="center"><a href="mailto:arturbcolen@gmail.com"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/gmail.png" width="60" alt="Gmail"></a></div> |
+
+### Collaborators
+
+UniCarona was built as a team project. These are the students who developed it together with the author.
+
+| 👤 Name | 🖼️ Photo | :octocat: GitHub |
+| ------- | -------- | ---------------- |
+| Eduarda Vieira Gonçalves | <div align="center"><img src="https://avatars.githubusercontent.com/u/159597766?v=4" width="70" alt="Eduarda Vieira Gonçalves"></div> | <div align="center"><a href="https://github.com/eduardavieira-dev"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
+| Eric Gregório Leal | <div align="center"><img src="https://avatars.githubusercontent.com/u/181984841?v=4" width="70" alt="Eric Gregório Leal"></div> | <div align="center"><a href="https://github.com/Eric-Leal"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
+| Giuliano Libanio Beghini Percope | <div align="center"><img src="https://avatars.githubusercontent.com/u/112990487?v=4" width="70" alt="Giuliano Libanio Beghini Percope"></div> | <div align="center"><a href="https://github.com/GiulianoLBP"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
+| Laura Campos Pontara Lopes | <div align="center"><img src="https://avatars.githubusercontent.com/u/179180583?v=4" width="70" alt="Laura Campos Pontara Lopes"></div> | <div align="center"><a href="https://github.com/LauraPontara"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
+| Sthel Felipe Torres | <div align="center"><img src="https://avatars.githubusercontent.com/u/130579600?v=4" width="70" alt="Sthel Felipe Torres"></div> | <div align="center"><a href="https://github.com/SthelTorres"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
 
 ---
 
@@ -439,7 +455,7 @@ Before opening it, run `lint`, `typecheck` and `test` in every package you chang
 
 UniCarona started as a team project of the Software Engineering course at PUC Minas, and this repository would not exist without the people involved:
 
-- **Original team:** Eduarda Vieira Gonçalves, Eric Gregório Leal, Giuliano Libanio Beghini Percope, Laura Campos Pontara Lopes and Sthel Felipe Torres, who built the project together with the author.
+- **The team:** the [collaborators](#collaborators) who designed, built and tested the project together with the author.
 - [**Software Engineering at PUC Minas**](https://www.pucminas.br/): for the academic structure, the interdisciplinary project format and the emphasis on documented, evaluated architecture.
 - **Open source communities:** the maintainers of NestJS, Nuxt, Expo, Drizzle ORM, Supabase and the many libraries that make a project like this possible on free tiers.
 

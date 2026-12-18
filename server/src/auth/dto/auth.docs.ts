@@ -64,7 +64,7 @@ export class MobileAuthResponseDoc extends WebAuthResponseDoc {
 
     @ApiProperty({
         description: '1-hour JWT. Send it as `Authorization: Bearer <token>`.',
-        example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2N2ZkZjIzYiJ9.assinatura',
+        example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2N2ZkZjIzYiJ9.signature',
     })
     accessToken: string;
 

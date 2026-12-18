@@ -50,7 +50,7 @@ describe('design system page', () => {
         const page = await openPage();
 
         expect(page.find('h1').text()).toBe('Design system');
-        expect(page.text()).toContain(`tokens.json (${designTokens.meta.version})`);
+        expect(page.text()).toContain(`design tokens (${designTokens.meta.version})`);
         expect(
             page
                 .findAll('nav[aria-label="Page sections"] a')

@@ -10,9 +10,6 @@
         "typecheck": "tsc --noEmit",
         "test": "jest",
         "test:cov": "jest --coverage",
-        "tokens:build": "node ../design-system/scripts/build-tokens.mjs",
-        "tokens:check": "node ../design-system/scripts/build-tokens.mjs --check",
-        "lint:tokens": "node ../design-system/scripts/check-hardcoded.mjs src",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
     },

@@ -19,10 +19,10 @@ const recipes = [
 
 const forbidden = [
     'Literal color: hex, rgb, rgba or hsl. Use the semantic classes.',
-    'Arbitrary Tailwind value for color, font, spacing or size, such as text-[13px], p-[7px] or bg-[#fff].', // tokens-ok
+    'Arbitrary Tailwind value for color, font, spacing or size, such as text-[13px], p-[7px] or bg-[#fff].',
     'Hand-written font family. Manrope is already the default font.',
     'Hand-written shadow or gradient. Use the tokens and the effect classes.',
-    'Editing tokens.css, design-tokens.ts or the generated mobile files. Change tokens.json and run npm run tokens:build.',
+    'Editing the generated token files by hand. Change the token source and regenerate them.',
 ];
 </script>
 
@@ -49,9 +49,7 @@ const forbidden = [
         </div>
         <div class="flex flex-col gap-3 rounded-2xl p-4 glass-card">
             <h3 class="text-lg font-bold text-foreground">Rules</h3>
-            <p class="text-sm text-muted-foreground">
-                The npm run lint:tokens command fails when it finds anything from this list.
-            </p>
+            <p class="text-sm text-muted-foreground">These are the practices the project avoids.</p>
             <ul class="flex list-disc flex-col gap-2 pl-5 text-sm text-foreground">
                 <li v-for="rule in forbidden" :key="rule">{{ rule }}</li>
             </ul>

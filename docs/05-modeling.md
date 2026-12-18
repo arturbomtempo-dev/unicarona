@@ -16,7 +16,7 @@ Por fim, o sistema integra-se por REST a três serviços externos: o Asaas, gate
 
 ![Visão Geral da Solução](diagrams/architecture.png "Visão Geral da Solução")
 
-**Figura 1 – Visão Geral da Solução. Fonte: o próprio autor.**
+**Figura 1: Visão Geral da Solução. Fonte: o próprio autor.**
 
 ## 5.1. Histórias de Usuário
 
@@ -113,13 +113,13 @@ O quadro a seguir relaciona cada épico às histórias que o compõem, aos requi
 
 | **Épico**                           | **Histórias** | **Requisitos funcionais**                | **Módulo (Seção 5.2)**          | **Prioridade** | **Sprint**    |
 | ----------------------------------- | ------------- | ---------------------------------------- | ------------------------------- | -------------- | ------------- |
-| 1. Conta e identidade acadêmica     | US01–US07     | RF001 a RF009                            | Usuários                        | Essencial      | Sprint 3      |
-| 2. Oferta de caronas                | US08–US12     | RF010 a RF013                            | Pagamentos (RF010) e Caronas    | Essencial      | Sprint 4      |
-| 3. Busca, solicitação e confirmação | US13–US20     | RF014 a RF021                            | Caronas e Solicitações          | Essencial      | Sprint 4      |
-| 4. Pagamento e estorno              | US21–US23     | RF022, RF023, RF024, RF026               | Pagamentos e Caronas            | Essencial      | Sprint 5      |
-| 5. Corrida em tempo real            | US24–US27     | RF030, RF031, RF032, RF039               | Trajeto em tempo real e Caronas | Essencial      | Sprint 5      |
-| 6. Notificações                     | US28–US33     | RF025, RF027, RF028, RF029, RF040, RF041 | Notificações                    | Essencial      | Sprints 4 e 5 |
-| 7. Reputação, histórico e métricas  | US34–US39     | RF033 a RF038                            | Avaliações, Caronas e Usuários  | Desejável      | Sprint 5      |
+| 1. Conta e identidade acadêmica     | US01 a US07     | RF001 a RF009                            | Usuários                        | Essencial      | Sprint 3      |
+| 2. Oferta de caronas                | US08 a US12     | RF010 a RF013                            | Pagamentos (RF010) e Caronas    | Essencial      | Sprint 4      |
+| 3. Busca, solicitação e confirmação | US13 a US20     | RF014 a RF021                            | Caronas e Solicitações          | Essencial      | Sprint 4      |
+| 4. Pagamento e estorno              | US21 a US23     | RF022, RF023, RF024, RF026               | Pagamentos e Caronas            | Essencial      | Sprint 5      |
+| 5. Corrida em tempo real            | US24 a US27     | RF030, RF031, RF032, RF039               | Trajeto em tempo real e Caronas | Essencial      | Sprint 5      |
+| 6. Notificações                     | US28 a US33     | RF025, RF027, RF028, RF029, RF040, RF041 | Notificações                    | Essencial      | Sprints 4 e 5 |
+| 7. Reputação, histórico e métricas  | US34 a US39     | RF033 a RF038                            | Avaliações, Caronas e Usuários  | Desejável      | Sprint 5      |
 
 As 39 histórias cobrem integralmente os 41 requisitos funcionais da Seção 4.1: nenhum requisito ficou sem história associada e nenhuma história introduz funcionalidade fora do escopo acordado, respeitando também as restrições arquiteturais da Seção 4.3, em especial o preço fixo e igual para todas as caronas, a ausência de chat, de denúncia de segurança, de caronas recorrentes e de múltiplos pontos de embarque.
 
@@ -133,7 +133,7 @@ A Figura 2 apresenta o diagrama de classes do UniCarona, elaborado a partir dos 
 
 ![Diagrama de classes](diagrams/classes.png "Diagrama de classes")
 
-**Figura 2 – Diagrama de classes. Fonte: o próprio autor.**
+**Figura 2: Diagrama de classes. Fonte: o próprio autor.**
 
 #### Descrição do diagrama
 
@@ -155,7 +155,7 @@ A Figura 3 apresenta o diagrama de componentes e implantação da UniCarona. Des
 
 ![Diagrama de componentes e implantação](diagrams/components.png "Diagrama de componentes e implantação")
 
-**Figura 3 – Diagrama de Componentes e Implantação. Fonte: o próprio autor.**
+**Figura 3: Diagrama de Componentes e Implantação. Fonte: o próprio autor.**
 
 #### Estilos e padrões arquiteturais utilizados
 
@@ -232,7 +232,7 @@ A Figura 4 apresenta o recorte do modelo de dados implementado no PostgreSQL que
 
 ![Modelo de dados de contas, sessões, dispositivos, carteiras, caronas e solicitações](diagrams/er.svg "Modelo de dados implementado")
 
-**Figura 4 – Modelo de dados implementado. Fonte: o próprio autor.**
+**Figura 4: Modelo de dados implementado. Fonte: o próprio autor.**
 
 Cada usuário pode ter zero ou várias sessões e dispositivos e zero ou uma carteira, pois `wallets.user_id` é único. Como motorista, pode publicar zero ou várias caronas, vinculadas por `rides.driver_id`; como passageiro, pode fazer zero ou várias solicitações, vinculadas por `ride_requests.passenger_id`. Cada solicitação pertence a uma única carona por `ride_requests.ride_id`, e cada carona pode receber zero ou várias solicitações. Todas as tabelas têm `id` como chave primária UUID. As seis chaves estrangeiras são obrigatórias e usam exclusão em cascata: excluir um usuário remove suas sessões, dispositivos, carteira, caronas e solicitações; excluir uma carona remove suas solicitações.
 

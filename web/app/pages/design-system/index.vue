@@ -25,8 +25,8 @@ const sections = [
         <header class="flex flex-col gap-3">
             <h1 class="text-3xl font-extrabold text-foreground">Design system</h1>
             <p class="text-base text-muted-foreground">
-                This page reads tokens.json ({{ designTokens.meta.version }}) and is never out of
-                date with the code. {{ designTokens.meta.status }}.
+                This page reads the design tokens ({{ designTokens.meta.version }}) and is never out
+                of date with the code. {{ designTokens.meta.status }}.
             </p>
             <nav class="flex flex-wrap gap-2" aria-label="Page sections">
                 <Button

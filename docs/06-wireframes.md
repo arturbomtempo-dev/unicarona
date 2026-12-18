@@ -6,11 +6,11 @@
 
 ## 6.1. Design System
 
-Paleta de cores nos modos claro e escuro, tipografia, cores de texto, tamanhos e medidas padrão usados em todas as telas. Os mesmos valores estão hoje em `Codigo/design-system/tokens.json`, a fonte única de cores e medidas do web e do mobile.
+Paleta de cores nos modos claro e escuro, tipografia, cores de texto, tamanhos e medidas padrão usados em todas as telas. Os mesmos valores estão hoje em `web/app/lib/design-tokens.ts` e `mobile/src/theme/tokens.ts`, os arquivos de tokens do web e do mobile.
 
 <img src="images/wireframes/00-design-system/design-system.png" alt="Design system" width="480" />
 
-**Figura 5 – Design system do protótipo. Fonte: o próprio autor.**
+**Figura 5: Design system do protótipo. Fonte: o próprio autor.**
 
 ## 6.2. Fluxo de autenticação (web e mobile)
 
@@ -22,7 +22,7 @@ Cadastro (RF001), login (RF002), validação do domínio institucional `.edu.br`
 
 <table><tr><td align="center"><img src="images/wireframes/01-authentication/mobile-login.png" alt="Login" width="220" /><br />Login</td><td align="center"><img src="images/wireframes/01-authentication/mobile-signup-user-light.png" alt="Cadastro" width="220" /><br />Cadastro</td><td align="center"><img src="images/wireframes/01-authentication/mobile-signup-email-verified-light.png" alt="E-mail institucional verificado" width="220" /><br />E-mail institucional verificado</td><td align="center"><img src="images/wireframes/01-authentication/mobile-allow-location-light.png" alt="Permissão de localização" width="220" /><br />Permissão de localização</td></tr></table>
 
-**Figura 6 – Telas web e wireframes mobile do fluxo de autenticação. Fonte: o próprio autor.**
+**Figura 6: Telas web e wireframes mobile do fluxo de autenticação. Fonte: o próprio autor.**
 
 ## 6.3. CRUD de usuário (web e mobile)
 
@@ -34,7 +34,7 @@ Logout (RF004), exclusão de conta (RF005), edição de perfil (RF006) e troca d
 
 <table><tr><td align="center"><img src="images/wireframes/02-user/mobile-edit-profile-light.png" alt="Editar perfil" width="220" /><br />Editar perfil</td><td align="center"><img src="images/wireframes/02-user/mobile-change-password-light.png" alt="Alterar senha" width="220" /><br />Alterar senha</td><td align="center"><img src="images/wireframes/02-user/mobile-sign-out-light.png" alt="Sair da conta" width="220" /><br />Sair da conta</td><td align="center"><img src="images/wireframes/02-user/mobile-delete-account-light.png" alt="Excluir conta" width="220" /><br />Excluir conta</td></tr></table>
 
-**Figura 7 – Telas web e wireframes mobile do CRUD de usuário. Fonte: o próprio autor.**
+**Figura 7: Telas web e wireframes mobile do CRUD de usuário. Fonte: o próprio autor.**
 
 ## 6.4. CRUD de carona (web e mobile)
 
@@ -48,7 +48,7 @@ Criação (RF011), edição (RF012) e cancelamento (RF013) de anúncio de carona
 
 <table><tr><td align="center"><img src="images/wireframes/03-ride/mobile-offer-ride.png" alt="Oferecer carona" width="220" /><br />Oferecer carona</td><td align="center"><img src="images/wireframes/03-ride/mobile-edit-ride-light.png" alt="Editar carona" width="220" /><br />Editar carona</td><td align="center"><img src="images/wireframes/03-ride/mobile-cancel-ride.png" alt="Cancelar carona" width="220" /><br />Cancelar carona</td></tr></table>
 
-**Figura 8 – Telas web e wireframes mobile do CRUD de carona. Fonte: o próprio autor.**
+**Figura 8: Telas web e wireframes mobile do CRUD de carona. Fonte: o próprio autor.**
 
 ## 6.5. Visualização de perfil do motorista/passageiro (web e mobile)
 
@@ -58,7 +58,7 @@ Perfil do passageiro visto pelo motorista antes de aprovar a solicitação (RF01
 
 <table><tr><td align="center"><img src="images/wireframes/04-profiles/mobile-view-passenger-light.png" alt="Perfil do passageiro" width="220" /><br />Perfil do passageiro</td><td align="center"><img src="images/wireframes/04-profiles/mobile-profile-driver.png" alt="Meu perfil" width="220" /><br />Meu perfil</td></tr></table>
 
-**Figura 9 – Telas web e wireframes mobile da visualização de perfil. Fonte: o próprio autor.**
+**Figura 9: Telas web e wireframes mobile da visualização de perfil. Fonte: o próprio autor.**
 
 ## 6.6. Dashboards de motorista e passageiro (web e mobile)
 
@@ -70,7 +70,7 @@ Dashboard do motorista (RF037) e do passageiro (RF038).
 
 <table><tr><td align="center"><img src="images/wireframes/05-dashboards/mobile-summary-driver-light.png" alt="Resumo do motorista" width="220" /><br />Resumo do motorista</td><td align="center"><img src="images/wireframes/05-dashboards/mobile-summary-passenger-light.png" alt="Resumo do passageiro" width="220" /><br />Resumo do passageiro</td></tr></table>
 
-**Figura 10 – Telas web e wireframes mobile dos dashboards. Fonte: o próprio autor.**
+**Figura 10: Telas web e wireframes mobile dos dashboards. Fonte: o próprio autor.**
 
 ## 6.7. Busca e solicitação de carona (apenas mobile)
 
@@ -78,7 +78,7 @@ Pesquisa de caronas (RF014), solicitação de vaga (RF016) e aprovação ou recu
 
 <table><tr><td align="center"><img src="images/wireframes/06-search-and-request/mobile-search-rides.png" alt="Buscar caronas" width="220" /><br />Buscar caronas</td><td align="center"><img src="images/wireframes/06-search-and-request/mobile-request-seat.png" alt="Solicitar vaga" width="220" /><br />Solicitar vaga</td><td align="center"><img src="images/wireframes/06-search-and-request/mobile-request-center-pending-light.png" alt="Pedidos recebidos" width="220" /><br />Pedidos recebidos</td><td align="center"><img src="images/wireframes/06-search-and-request/mobile-decline-request.png" alt="Recusar solicitação" width="220" /><br />Recusar solicitação</td></tr></table>
 
-**Figura 11 – Wireframes da busca e da solicitação de carona. Fonte: o próprio autor.**
+**Figura 11: Wireframes da busca e da solicitação de carona. Fonte: o próprio autor.**
 
 ## 6.8. Detalhes da corrida com trajeto ao vivo (apenas mobile)
 
@@ -86,7 +86,7 @@ Acompanhamento da localização do motorista em tempo real (RF032) e conclusão 
 
 <table><tr><td align="center"><img src="images/wireframes/07-live-trip/mobile-track-trip-light.png" alt="Acompanhar viagem" width="220" /><br />Acompanhar viagem</td><td align="center"><img src="images/wireframes/07-live-trip/mobile-trip-completed.png" alt="Viagem concluída" width="220" /><br />Viagem concluída</td></tr></table>
 
-**Figura 12 – Wireframes do trajeto ao vivo. Fonte: o próprio autor.**
+**Figura 12: Wireframes do trajeto ao vivo. Fonte: o próprio autor.**
 
 ## 6.9. Avaliações (web e mobile)
 
@@ -96,7 +96,7 @@ Avaliação do motorista e do passageiro depois da corrida (RF033 e RF034). No w
 
 <table><tr><td align="center"><img src="images/wireframes/08-ratings/mobile-rate-driver-light.png" alt="Avaliar motorista" width="220" /><br />Avaliar motorista</td><td align="center"><img src="images/wireframes/08-ratings/mobile-rate-passenger-light.png" alt="Avaliar passageiro" width="220" /><br />Avaliar passageiro</td></tr></table>
 
-**Figura 13 – Telas web e wireframes mobile das avaliações. Fonte: o próprio autor.**
+**Figura 13: Telas web e wireframes mobile das avaliações. Fonte: o próprio autor.**
 
 ## 6.10. Histórico de viagens (web e mobile)
 
@@ -108,7 +108,7 @@ Histórico de caronas do passageiro e do motorista e comprovante de cada viagem 
 
 <table><tr><td align="center"><img src="images/wireframes/09-history/mobile-history-trips-light.png" alt="Histórico" width="220" /><br />Histórico</td><td align="center"><img src="images/wireframes/09-history/mobile-receipt-trip-passenger-light.png" alt="Comprovante" width="220" /><br />Comprovante</td></tr></table>
 
-**Figura 14 – Telas web e wireframes mobile do histórico de viagens. Fonte: o próprio autor.**
+**Figura 14: Telas web e wireframes mobile do histórico de viagens. Fonte: o próprio autor.**
 
 ## 6.11. Carteira e pagamento (web e mobile)
 
@@ -118,7 +118,7 @@ Criação da carteira de recebimento do motorista (RF010) e pagamento por PIX (R
 
 <table><tr><td align="center"><img src="images/wireframes/10-payments/mobile-create-wallet-step1-light.png" alt="Criar carteira" width="220" /><br />Criar carteira</td><td align="center"><img src="images/wireframes/10-payments/mobile-pay-pix.png" alt="Pagar com PIX" width="220" /><br />Pagar com PIX</td><td align="center"><img src="images/wireframes/10-payments/mobile-payment-pending.png" alt="Pagamento pendente" width="220" /><br />Pagamento pendente</td></tr></table>
 
-**Figura 15 – Telas web e wireframes mobile da carteira e do pagamento. Fonte: o próprio autor.**
+**Figura 15: Telas web e wireframes mobile da carteira e do pagamento. Fonte: o próprio autor.**
 
 ## 6.12. Telas gerais (web e mobile)
 
@@ -130,13 +130,13 @@ Tela inicial, notificações e central de ajuda.
 
 <table><tr><td align="center"><img src="images/wireframes/11-general/mobile-home-light.png" alt="Início" width="220" /><br />Início</td><td align="center"><img src="images/wireframes/11-general/mobile-notifications-light.png" alt="Notificações" width="220" /><br />Notificações</td><td align="center"><img src="images/wireframes/11-general/mobile-help-center-light.png" alt="Central de ajuda" width="220" /><br />Central de ajuda</td></tr></table>
 
-**Figura 16 – Telas web e wireframes mobile das telas gerais. Fonte: o próprio autor.**
+**Figura 16: Telas web e wireframes mobile das telas gerais. Fonte: o próprio autor.**
 
 ## 6.13. Ajustes intencionais nas telas web
 
-Na curadoria das telas web, cada tela de `Codigo/web/app/pages` foi comparada com os wireframes desta seção. As telas passaram a seguir a organização do aplicativo, que já estava em uso pelos estudantes, e as funções que dependem do celular (GPS, acompanhamento ao vivo e pagamento) ficaram só no aplicativo. As diferenças da Tabela 2 são intencionais e substituem o que os wireframes mostram.
+Na curadoria das telas web, cada tela de `web/app/pages` foi comparada com os wireframes desta seção. As telas passaram a seguir a organização do aplicativo, que já estava em uso pelos estudantes, e as funções que dependem do celular (GPS, acompanhamento ao vivo e pagamento) ficaram só no aplicativo. As diferenças da Tabela 2 são intencionais e substituem o que os wireframes mostram.
 
-**Tabela 2 – Diferenças intencionais entre os wireframes e as telas web. Fonte: o próprio autor.**
+**Tabela 2: Diferenças intencionais entre os wireframes e as telas web. Fonte: o próprio autor.**
 
 | Tela                           | Wireframe                                                                                     | Tela construída                                                                                                                                                                                                           | Motivo                                                                                                                                      |
 | ------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |

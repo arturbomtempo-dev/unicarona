@@ -1,6 +1,6 @@
 # UniCarona Web
 
-Student web dashboard. Nuxt 4, TypeScript, Tailwind 4 and shadcn-vue, with design tokens generated from the project's design system.
+Student web dashboard. Nuxt 4, TypeScript, Tailwind 4 and shadcn-vue, with shared design tokens.
 
 ## Personal metrics
 
@@ -48,26 +48,21 @@ Login follows the BFF pattern (the site's server sits between the browser and th
 
 ## Scripts
 
-| Command                | What it does                                      |
-| ---------------------- | ------------------------------------------------- |
-| `npm run dev`          | Development server                                |
-| `npm run build`        | Production build                                  |
-| `npm run lint`         | ESLint                                            |
-| `npm run lint:tokens`  | Fails on literal colors, fonts or sizes in `app/` |
-| `npm run tokens:check` | Fails if the generated files are out of date      |
-| `npm run tokens:build` | Regenerates the generated token files             |
-| `npm run typecheck`    | Type checking                                     |
-| `npm test`             | Tests with Vitest                                 |
-| `npm run test:cov`     | Tests with a coverage report in `coverage/`       |
-| `npm run format`       | Formats with Prettier                             |
-
-The `tokens:*` and `lint:tokens` scripts depend on the design system package (`../design-system`), which lives outside this folder.
+| Command             | What it does                                |
+| ------------------- | ------------------------------------------- |
+| `npm run dev`       | Development server                          |
+| `npm run build`     | Production build                            |
+| `npm run lint`      | ESLint                                      |
+| `npm run typecheck` | Type checking                               |
+| `npm test`          | Tests with Vitest                           |
+| `npm run test:cov`  | Tests with a coverage report in `coverage/` |
+| `npm run format`    | Formats with Prettier                       |
 
 ## Structure
 
 ```
 app/
-  assets/css/     main.css, tokens.css (GENERATED) and effects.css (glass and gradients)
+  assets/css/     main.css, tokens.css (design tokens) and effects.css (glass and gradients)
   components/
     ui/           shadcn-vue base components, adapted to the design system, and the project's own
                   (FormField, PasswordInput, PasswordStrength, AvatarPicker, Sonner)
@@ -89,7 +84,7 @@ app/
   lib/            api-client (axios), one <resource>-api file per API resource, form helpers
                   (login-form, sign-up-form, profile-form, password-form, ride-form, wallet-form),
                   auth-redirect, cookie-jar, navigation, user-display, phone, cpf, money (formatCents),
-                  universities, landing, design-tokens (GENERATED) and utils (cn)
+                  universities, landing, design-tokens and utils (cn)
   pages/          one route per file
 server/api/       API proxy ([...path].ts)
 shared/           code used by both the site and the server (api-proxy)
@@ -99,7 +94,7 @@ shared/           code used by both the site and the server (api-proxy)
 
 1. Create the file in `app/pages/` (for example `app/pages/carteira.vue` becomes `/carteira`).
 2. Wrap the content in `<PageShell title="..." description="...">`.
-3. Use only token classes (`bg-card`, `text-muted-foreground`, `rounded-3xl`, `h-control-lg`). `npm run lint:tokens` rejects the rest.
+3. Use only token classes (`bg-card`, `text-muted-foreground`, `rounded-3xl`, `h-control-lg`). Avoid literal colors, fonts and sizes.
 4. To call the backend, create or use a service in `app/lib/<resource>-api.ts` that receives the client from `useApi()`. Never `fetch` or `axios` directly in the page: the client (axios) already has a timeout, cookies, retry on GET and a typed error (`ApiError`). Success confirmations use `toast` from `vue-sonner`.
 5. If it is a menu item, add it to `app/lib/navigation.ts`.
 
@@ -109,7 +104,7 @@ The site is published to production on Vercel by a GitHub release, never by a co
 
 ## Design system
 
-The values live in `../design-system/tokens.json`. The `/design-system` page shows all of them, in both themes, with a button to copy the class. When creating a new radius, shadow or height token, add its name to `app/lib/utils.ts` (`cn()` needs to know it).
+The design tokens live in `app/assets/css/tokens.css` and `app/lib/design-tokens.ts`. The `/design-system` page shows all of them, in both themes, with a button to copy the class. When creating a new radius, shadow or height token, add its name to `app/lib/utils.ts` (`cn()` needs to know it).
 
 ## Common problems
 

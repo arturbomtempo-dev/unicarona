@@ -48,7 +48,7 @@ Desenvolver uma plataforma de software (composta por aplicativo mobile e painel 
 
 A Tabela 1 apresenta as principais siglas, abreviaturas e conceitos técnicos empregados ao longo deste documento arquitetural.
 
-**Tabela 1 – Definições, Siglas e Abreviaturas**
+**Tabela 1: Definições, Siglas e Abreviaturas**
 
 | **Sigla / Termo**       | **Definição / Significado**                                                                                                                                                                          |
 | :---------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

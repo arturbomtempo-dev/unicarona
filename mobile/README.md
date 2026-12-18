@@ -1,6 +1,6 @@
 # UniCarona Mobile
 
-Android app for university carpooling. Expo SDK 57, React Native, Expo Router, TypeScript and NativeWind 4, with design tokens generated from the project's design system.
+Android app for university carpooling. Expo SDK 57, React Native, Expo Router, TypeScript and NativeWind 4, with the same design tokens as the web app.
 
 The app uses push notifications (FCM) and other native libraries, so it **does not run on Expo Go**. It runs on a development build (dev client).
 
@@ -42,19 +42,14 @@ Changed the `.env`? Stop Metro and start it with `npm start -- -c` (`-c` clears 
 
 ## Scripts
 
-| Command                | What it does                                      |
-| ---------------------- | ------------------------------------------------- |
-| `npm start`            | Metro for the dev client (checks the `.env`)      |
-| `npm run lint`         | ESLint                                            |
-| `npm run lint:tokens`  | Fails on literal colors, fonts or sizes in `src/` |
-| `npm run tokens:check` | Fails if the generated files are out of date      |
-| `npm run tokens:build` | Regenerates the generated token files             |
-| `npm run typecheck`    | Type checking                                     |
-| `npm test`             | Tests with jest-expo                              |
-| `npm run test:cov`     | Tests with a coverage report in `coverage/`       |
-| `npm run format`       | Formats with Prettier                             |
-
-The `tokens:*` and `lint:tokens` scripts depend on the design system package (`../design-system`), which lives outside this folder.
+| Command             | What it does                                 |
+| ------------------- | -------------------------------------------- |
+| `npm start`         | Metro for the dev client (checks the `.env`) |
+| `npm run lint`      | ESLint                                       |
+| `npm run typecheck` | Type checking                                |
+| `npm test`          | Tests with jest-expo                         |
+| `npm run test:cov`  | Tests with a coverage report in `coverage/`  |
+| `npm run format`    | Formats with Prettier                        |
 
 ## Structure
 
@@ -74,7 +69,7 @@ src/
   dev/            floating button, token guide and component lab (see `env.devTools`)
   hooks/          use-theme, use-mode, use-session, use-debounce, use-search, use-device-notifications
   lib/            api, api-client, auth-api, session-tokens, login-form, sign-up-form, profile-form, password-form, password-strength, phone, universities, avatar-image, user-display, help-center, routes, users-api, device-location, device-notifications, env, cn, calendar, highlight, theme-preference
-  theme/          tokens.ts and tailwind.tokens.js (GENERATED)
+  theme/          tokens.ts and tailwind.tokens.js (design tokens)
 scripts/          check-env.mjs, doctor-windows.ps1, generate-icons.py and the marker renderers
 ```
 
@@ -115,7 +110,7 @@ The original artwork lives at `assets/branding/icon-source.webp`. To change the 
 
 1. Create the file in `src/app/` (for example `src/app/(tabs)/carteira.tsx`). To appear in the tabs, register it in `src/app/(tabs)/_layout.tsx`.
 2. Wrap the content in `<Screen title="..." description="...">`.
-3. Use only token classes (`bg-card`, `text-muted-foreground`, `rounded-3xl`, `h-control-lg`). `npm run lint:tokens` rejects the rest.
+3. Use only token classes (`bg-card`, `text-muted-foreground`, `rounded-3xl`, `h-control-lg`). Avoid literal colors, fonts and sizes.
 4. To call the backend, use `api` from `src/lib/api.ts`. Never `fetch` directly.
 
 ## When I need a new build

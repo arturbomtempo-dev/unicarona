@@ -10,7 +10,7 @@ A tela inicial muda conforme o modo escolhido. No modo passageiro, ela leva à b
 
 <table><tr><td align="center"><img src="images/screenshots/mobile/mobile-home-passenger.png" alt="Início no modo passageiro" width="220" /><br />Modo passageiro</td><td align="center"><img src="images/screenshots/mobile/mobile-home-driver.png" alt="Início no modo motorista" width="220" /><br />Modo motorista</td></tr></table>
 
-**Figura 17 – Tela inicial do aplicativo nos dois modos. Fonte: o próprio autor.**
+**Figura 17: Tela inicial do aplicativo nos dois modos. Fonte: o próprio autor.**
 
 ## 8.2 Oferecer carona
 
@@ -18,7 +18,7 @@ O motorista informa a origem e o destino (com sugestões de endereço enquanto d
 
 <table><tr><td align="center"><img src="images/screenshots/mobile/mobile-offer-ride.png" alt="Formulário de oferecer carona" width="220" /><br />Formulário preenchido</td><td align="center"><img src="images/screenshots/mobile/mobile-ride-published.png" alt="Carona publicada" width="220" /><br />Carona publicada</td></tr></table>
 
-**Figura 18 – Publicação de uma carona pelo motorista. Fonte: o próprio autor.**
+**Figura 18: Publicação de uma carona pelo motorista. Fonte: o próprio autor.**
 
 ## 8.3 Buscar e solicitar carona
 
@@ -26,7 +26,7 @@ A passageira escolhe a origem, o destino e o dia. O resultado lista as caronas q
 
 <table><tr><td align="center"><img src="images/screenshots/mobile/mobile-search-result.png" alt="Resultado da busca" width="220" /><br />Resultado da busca</td><td align="center"><img src="images/screenshots/mobile/mobile-request-seat.png" alt="Confirmação do pedido" width="220" /><br />Confirmação do pedido</td><td align="center"><img src="images/screenshots/mobile/mobile-request-sent.png" alt="Pedido enviado" width="220" /><br />Pedido enviado</td></tr></table>
 
-**Figura 19 – Busca de carona e pedido de vaga pela passageira. Fonte: o próprio autor.**
+**Figura 19: Busca de carona e pedido de vaga pela passageira. Fonte: o próprio autor.**
 
 ## 8.4 Central de solicitações
 
@@ -34,7 +34,7 @@ O motorista vê os pedidos recebidos, com o nome, a instituição, o horário e 
 
 <table><tr><td align="center"><img src="images/screenshots/mobile/mobile-request-center.png" alt="Pedido pendente" width="220" /><br />Pedido pendente</td><td align="center"><img src="images/screenshots/mobile/mobile-request-approved.png" alt="Pedido aprovado" width="220" /><br />Pedido aprovado</td></tr></table>
 
-**Figura 20 – Central de solicitações do motorista. Fonte: o próprio autor.**
+**Figura 20: Central de solicitações do motorista. Fonte: o próprio autor.**
 
 ## 8.5 Viagens e pagamento via PIX
 
@@ -42,7 +42,7 @@ Na aba Viagens, a passageira acompanha os próprios pedidos. Com a vaga aprovada
 
 <table><tr><td align="center"><img src="images/screenshots/mobile/mobile-trips-awaiting-payment.png" alt="Viagem aguardando pagamento" width="220" /><br />Aguardando pagamento</td><td align="center"><img src="images/screenshots/mobile/mobile-payment-pix.png" alt="Pagamento via PIX" width="220" /><br />Pagamento via PIX</td></tr></table>
 
-**Figura 21 – Acompanhamento da viagem e pagamento via PIX. Fonte: o próprio autor.**
+**Figura 21: Acompanhamento da viagem e pagamento via PIX. Fonte: o próprio autor.**
 
 ## 8.6 Meu resumo
 
@@ -50,4 +50,4 @@ A aba Resumo reúne as métricas do usuário, separadas entre passageiro e motor
 
 <img src="images/screenshots/mobile/mobile-my-summary.png" alt="Meu resumo" width="220" />
 
-**Figura 22 – Resumo de métricas do passageiro. Fonte: o próprio autor.**
+**Figura 22: Resumo de métricas do passageiro. Fonte: o próprio autor.**
