@@ -392,13 +392,13 @@ Static checks, available in every package: `npm run lint`, `npm run typecheck` a
 
 ## 📖 Documentation
 
-- 📖 **Architecture document (Portuguese):** [`docs/README.md`](./docs/README.md) with introduction, product, business model, requirements, modeling, wireframes, heuristic evaluation, solution design, architecture evaluation and test plan.
-- 📖 **Architecture evaluation:** [ATAM report](./docs/atam/atam-report.md) and the [measurements of the six non-functional requirements](./docs/09-architecture-evaluation.md).
-- 📖 **Back-end:** [`server/README.md`](./server/README.md) covers environment, database, messaging, routes and the payment flow.
-- 📖 **Web:** [`web/README.md`](./web/README.md) covers authentication, structure and conventions.
-- 📖 **Mobile:** [`mobile/README.md`](./mobile/README.md) covers the development build, structure and troubleshooting.
-- 📖 **Style guide:** [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and the [contribution guide](./CONTRIBUTING.md).
-- 📖 **Frameworks:** [NestJS](https://docs.nestjs.com/), [Nuxt](https://nuxt.com/docs), [Expo](https://docs.expo.dev/), [Drizzle ORM](https://orm.drizzle.team/docs/overview), [Supabase](https://supabase.com/docs) and [Asaas API](https://docs.asaas.com/).
+- **Architecture document (Portuguese):** [`docs/README.md`](./docs/README.md) with introduction, product, business model, requirements, modeling, wireframes, heuristic evaluation, solution design, architecture evaluation and test plan.
+- **Architecture evaluation:** [ATAM report](./docs/atam/atam-report.md) and the [measurements of the six non-functional requirements](./docs/09-architecture-evaluation.md).
+- **Back-end:** [`server/README.md`](./server/README.md) covers environment, database, messaging, routes and the payment flow.
+- **Web:** [`web/README.md`](./web/README.md) covers authentication, structure and conventions.
+- **Mobile:** [`mobile/README.md`](./mobile/README.md) covers the development build, structure and troubleshooting.
+- **Style guide:** [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and the [contribution guide](./CONTRIBUTING.md).
+- **Frameworks:** [NestJS](https://docs.nestjs.com/), [Nuxt](https://nuxt.com/docs), [Expo](https://docs.expo.dev/), [Drizzle ORM](https://orm.drizzle.team/docs/overview), [Supabase](https://supabase.com/docs) and [Asaas API](https://docs.asaas.com/).
 
 ---
 
