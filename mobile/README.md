@@ -124,10 +124,6 @@ The original artwork lives at `assets/branding/icon-source.webp`. To change the 
 
 Before merging a pull request that falls on one of the "Yes" rows, notify whoever generates the APK. After changing `app.config.ts` or `UNICARONA_ABIS`, run `npx expo prebuild --platform android --clean` before building.
 
-## AI tools
-
-For those who use Claude Code, the official Expo plugin brings skills for design system, Expo Router and dev client, and registers the Expo MCP server: `claude plugin install expo@claude-plugins-official`. For other tools: `npx skills add expo/skills`.
-
 ## Common problems
 
 - **"Missing from your .env"**: the `.env` is out of date. Compare it with `.env.example` or ask the team for the updated file.
