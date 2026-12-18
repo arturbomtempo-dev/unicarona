@@ -1,21 +1,8 @@
 # UniCarona
 
-<table>
-  <tr>
-    <td width="800">
-      <div align="justify">
-        <b>UniCarona</b> is a carpooling platform built exclusively for university students. Drivers publish rides at a fixed price, passengers search by route and day and request a seat, and the approval generates a <b>PIX</b> charge that is split automatically between driver and platform, with automatic refunds on cancellations. Access is restricted to students with a verified institutional <code>.edu.br</code> email, which makes the community trustworthy and the cost of daily commutes predictable.
-        <br /><br />
-        The system is a monorepo with an <b>Android app</b> (Expo and React Native), a <b>web dashboard</b> (Nuxt) and a <b>REST API</b> (NestJS) on top of PostgreSQL, PostGIS, Supabase Realtime and RabbitMQ. All 41 functional requirements were implemented, the architecture was evaluated with the <b>ATAM</b> method and the six non-functional requirements were measured. The whole infrastructure runs on free tiers.
-      </div>
-    </td>
-    <td>
-      <div>
-        <img src="./mobile/assets/images/icon.png" alt="UniCarona logo" width="120"/>
-      </div>
-    </td>
-  </tr>
-</table>
+**UniCarona** is a carpooling platform built exclusively for university students. Drivers publish rides at a fixed price, passengers search by route and day and request a seat, and the approval generates a **PIX** charge that is split automatically between driver and platform, with automatic refunds on cancellations. Access is restricted to students with a verified institutional `.edu.br` email, which makes the community trustworthy and the cost of daily commutes predictable.
+
+The system is a monorepo with an **Android app** (Expo and React Native), a **web dashboard** (Nuxt) and a **REST API** (NestJS) on top of PostgreSQL, PostGIS, Supabase Realtime and RabbitMQ. All 41 functional requirements were implemented, the architecture was evaluated with the **ATAM** method and the six non-functional requirements were measured. The whole infrastructure runs on free tiers.
 
 ---
 
@@ -97,18 +84,18 @@ The product documentation (in Portuguese) covers the business model, personas, r
 
 ## ✨ Key Features
 
-- 🔐 **Institutional authentication:** sign-up restricted to `.edu.br` emails, JWT access tokens with rotating refresh tokens, and `HttpOnly` cookies on web.
-- 🚗 **Rides:** drivers publish rides with a fixed price (R$ 6.00: R$ 5.01 fare plus R$ 0.99 service fee), edit seats and time, and cancel them.
-- 🔎 **Proximity search:** passengers find rides within 1 km of the chosen origin and destination, using PostGIS spatial queries with GiST indexes.
-- 💳 **PIX payments:** approving a request generates a PIX charge through Asaas, with automatic split between driver and platform and automatic refunds.
-- 📍 **Live tracking:** the driver's position is relayed through Supabase Realtime, and the route is planned with LocationIQ.
-- 🔔 **Notifications:** push notifications through Firebase Cloud Messaging, including a boarding reminder 10 minutes before departure.
-- ⏱️ **No-show protection:** rides not started 15 minutes after departure are cancelled automatically, and paying passengers are refunded.
-- ⭐ **Mutual ratings:** drivers and passengers rate each other after the ride, with history and receipts.
-- 📊 **Personal metrics:** completed rides, passengers transported, average rating and earnings per role.
-- 👛 **Driver wallet:** payout wallet backed by an Asaas subaccount, with onboarding progress and transfer details.
-- 🗺️ **Address helpers:** address suggestions for origin and destination (LocationIQ) and postal code lookup (ViaCEP).
-- 🧩 **Single account, two perspectives:** every student can ride as a passenger or offer rides as a driver.
+- **Institutional authentication:** sign-up restricted to `.edu.br` emails, JWT access tokens with rotating refresh tokens, and `HttpOnly` cookies on web.
+- **Rides:** drivers publish rides with a fixed price (R$ 6.00: R$ 5.01 fare plus R$ 0.99 service fee), edit seats and time, and cancel them.
+- **Proximity search:** passengers find rides within 1 km of the chosen origin and destination, using PostGIS spatial queries with GiST indexes.
+- **PIX payments:** approving a request generates a PIX charge through Asaas, with automatic split between driver and platform and automatic refunds.
+- **Live tracking:** the driver's position is relayed through Supabase Realtime, and the route is planned with LocationIQ.
+- **Notifications:** push notifications through Firebase Cloud Messaging, including a boarding reminder 10 minutes before departure.
+- **No-show protection:** rides not started 15 minutes after departure are cancelled automatically, and paying passengers are refunded.
+- **Mutual ratings:** drivers and passengers rate each other after the ride, with history and receipts.
+- **Personal metrics:** completed rides, passengers transported, average rating and earnings per role.
+- **Driver wallet:** payout wallet backed by an Asaas subaccount, with onboarding progress and transfer details.
+- **Address helpers:** address suggestions for origin and destination (LocationIQ) and postal code lookup (ViaCEP).
+- **Single account, two perspectives:** every student can ride as a passenger or offer rides as a driver.
 
 ---
 
