@@ -1,114 +1,43 @@
-# UniCarona: a university carpooling platform
+# UniCarona Documentation
 
-> **Note:** this documentation was written in Brazilian Portuguese as part of a Software Engineering course. Section titles below are translated for convenience; the linked documents are in Portuguese.
+This directory holds the UniCarona architecture document, split into chapters, along with the diagrams, wireframes and screenshots it references. The project overview, setup instructions and links are in the [main README](../README.md).
 
-**Artur Bomtempo Colen**
+> **Note:** the documents were written in Brazilian Portuguese as part of a Software Engineering course. The descriptions below are in English for convenience.
 
-**Eduarda Vieira Gonçalves**
+## Chapters
 
-**Eric Gregório Leal**
+| Chapter | Document                                                 | Description                                                                                                                    |
+| ------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1       | [Introduction](01-introduction.md)                       | Problem, objectives, definitions and abbreviations, and references.                                                            |
+| 2       | [Product](02-product.md)                                 | Product vision, the product itself and the personas.                                                                           |
+| 3       | [Business Model](03-business-model.md)                   | Customer and payer, value proposition, revenue model, initial economic feasibility and customer acquisition.                   |
+| 4       | [Requirements](04-requirements.md)                       | Functional and non-functional requirements, architectural constraints and mechanisms, and business rules.                      |
+| 5       | [Modeling](05-modeling.md)                               | User stories, logical view (architecture, classes, components and deployment) and data model.                                  |
+| 6       | [Wireframes](06-wireframes.md)                           | Design system and the web and mobile wireframes of every flow.                                                                 |
+| 7       | [Heuristic Evaluation](07-heuristic-evaluation.md)       | Usability evaluation of the interfaces, problems found, fixes and conclusion.                                                  |
+| 8       | [Solution Design](08-solution.md)                        | Screenshots of the implemented solution, organized by main flow.                                                               |
+| 9       | [Architecture Evaluation](09-architecture-evaluation.md) | Quality scenarios, evaluation of the non-functional requirements and evidence of the PIX payment and refund.                   |
+| 10      | [Test Plan](10-test-plan.md)                             | Objective, scope, strategy, environment, acceptance criteria, test cases, results, known gaps and risks.                       |
+| -       | [ATAM Report](atam/atam-report.md)                       | Technical report of the architecture evaluation with the ATAM method: utility tree, scenarios, trade-offs and recommendations. |
 
-**Giuliano Libanio Beghini Percope**
+## Diagrams
 
-**Laura Campos Pontara Lopes**
+| Diagram                                                     | Description                                                                       |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`architecture.png`](diagrams/architecture.png)             | Overview of the solution architecture, used in the modeling chapter.              |
+| [`architecture-light.png`](diagrams/architecture-light.png) | Light version of the architecture overview, used in the ATAM report.              |
+| [`classes.png`](diagrams/classes.png)                       | Class diagram of the domain.                                                      |
+| [`components.png`](diagrams/components.png)                 | Component and deployment diagram.                                                 |
+| [`er.svg`](diagrams/er.svg)                                 | Implemented data model: accounts, sessions, devices, wallets, rides and requests. |
 
-**Sthel Felipe Torres**
+## Images
 
----
+| Folder                                                              | Contents                                            |
+| ------------------------------------------------------------------- | --------------------------------------------------- |
+| [`images/wireframes/`](images/wireframes)                           | Wireframes shown in the wireframes chapter.         |
+| [`images/screenshots/`](images/screenshots)                         | Screenshots of the implemented solution.            |
+| [`images/architecture-evaluation/`](images/architecture-evaluation) | Evidence collected for the architecture evaluation. |
 
-Advisors:
-
-**Prof. Cleiton Silva Tavares**
-
-**Prof. Cristiano de Macêdo Neto**
-
-**Prof. João Paulo Carneiro Aramuni**
-
----
-
-_Software Engineering, Lourdes Campus_
-
-_Institute of Informatics and Exact Sciences, Pontifical Catholic University of Minas Gerais (PUC Minas), Belo Horizonte, MG, Brazil_
-
----
-
-_**Abstract**. The daily commute to university weighs on the budget of many students, and rides arranged in informal groups offer neither identity verification nor payment guarantees. This work presents UniCarona, a carpooling platform restricted to students with an institutional `.edu.br` email, made up of an Android app (React Native with Expo), a web dashboard (Nuxt) and an API (NestJS) backed by a PostgreSQL database on Supabase. Drivers publish a ride at a fixed price of R$ 6.00, passengers search for it and request a seat, and the approval generates a PIX charge, split automatically between driver and platform through the Asaas gateway, with automatic refunds on cancellations. The solution includes real-time ride tracking, push notifications, automatic cancellation when the driver does not show up, mutual ratings, trip history and a metrics dashboard. All 41 functional requirements were implemented, with automated tests across the three layers, and the architecture was evaluated with the ATAM method, measuring the six non-functional requirements. All infrastructure runs on free tiers._
-
----
-
-## TABLE OF CONTENTS
-
-1. [Introduction](01-introduction.md#introduction "Introduction") <br />
-   1.1. Problem <br />
-   1.2. Objectives <br />
-   1.3. Definitions and Abbreviations <br />
-
-2. [Our Product](02-product.md#product "Our Product") <br />
-   2.1. Product Vision <br />
-   2.2. Our Product <br />
-   2.3. Personas <br />
-
-3. [Business Model](03-business-model.md#business-model "Business Model") <br />
-   3.1. Customer and Payer <br />
-   3.2. Value Proposition <br />
-   3.3. Revenue Model <br />
-   3.4. Initial Economic Feasibility <br />
-   3.5. Customer Acquisition <br />
-   3.6. Business Model: Summary View <br />
-   3.7. Business Summary <br />
-
-4. [Requirements](04-requirements.md#requirements "Requirements") <br />
-   4.1. [Functional Requirements](04-requirements.md#functional-requirements "Functional Requirements") <br />
-   4.2. [Non-Functional Requirements](04-requirements.md#non-functional-requirements "Non-Functional Requirements") <br />
-   4.3. [Architectural Constraints](04-requirements.md#architectural-constraints "Architectural Constraints") <br />
-   4.4. [Architectural Mechanisms](04-requirements.md#architectural-mechanisms "Architectural Mechanisms") <br />
-   4.5. [Business Rules](04-requirements.md#business-rules "Business Rules") <br />
-
-5. [Modeling](05-modeling.md#modeling "Modeling and Architectural Design") <br />
-   5.1. User Stories <br />
-   5.2. Logical View <br />
-   5.3. Data Model <br />
-
-6. [Wireframes](06-wireframes.md#wireframes "Wireframes") <br />
-
-7. [Heuristic Evaluation](07-heuristic-evaluation.md#heuristic-evaluation "Heuristic Evaluation") <br />
-
-8. [Solution Design](08-solution.md#solution "Solution Design") <br />
-
-9. [Architecture Evaluation](09-architecture-evaluation.md#architecture-evaluation "Architecture Evaluation") <br />
-   9.1. Scenarios <br />
-   9.2. Evaluation <br />
-   9.3. Evidence: PIX Payment and Refund <br />
-
-10. [Test Plan](10-test-plan.md#test-plan "Test Plan") <br />
-    10.1. Objective <br />
-    10.2. Scope <br />
-    10.3. Strategy <br />
-    10.4. Test Environment and Data <br />
-    10.5. Acceptance Criteria <br />
-    10.6. Test Cases <br />
-    10.7. Execution and Results <br />
-    10.8. Known Gaps <br />
-    10.9. Risks <br />
-
-[Tools](#tools "Tools")<br />
-
-<a name="tools"></a>
-
-# Tools
-
-| Environment         | Platform         | Access                                                                                                                        |
-| ------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Navigable prototype | Lovable          | https://carona-uni-amiga.lovable.app                                                                                          |
-| Website hosting     | Vercel           | https://unicarona-app.vercel.app                                                                                              |
-| Final presentation  | Vercel           | https://apresentacao-unicarona.vercel.app/                                                                                    |
-| Final video         | YouTube          | https://www.youtube.com/watch?v=k_cgXKXcvXs                                                                                   |
-| API hosting         | Render           | https://unicarona-api.onrender.com/api                                                                                        |
-| API documentation   | Swagger          | `http://localhost:8000/api/docs` with the API running locally (disabled in production through the `SWAGGER_ENABLED` variable) |
-| Android app         | Expo (EAS Build) | Internal-distribution APK, built for each release and shared by the team                                                      |
-
-# License
-
-Copyright (c) 2026 Artur Bomtempo Colen, Eduarda Vieira Gonçalves, Eric Gregório Leal, Giuliano Libanio Beghini Percope, Laura Campos Pontara Lopes and Sthel Felipe Torres.
+## License
 
 The documentation, diagrams and images in this directory are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](LICENSE.md). The source code of the project is licensed under the [MIT License](../LICENSE.md).
