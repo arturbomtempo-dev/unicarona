@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+title: "UniCarona: Carpooling Platform for University Students"
+abstract: >-
+  UniCarona is a carpooling platform built exclusively for university students. Drivers publish
+  rides at a fixed price, passengers search by route and day and request a seat, and the approval
+  generates a PIX charge that is split automatically between driver and platform, with automatic
+  refunds on cancellations. Access is restricted to students with a verified institutional email.
+  The system is a monorepo with an Android app (Expo and React Native), a web dashboard (Nuxt) and a
+  REST API (NestJS) on top of PostgreSQL, PostGIS, Supabase Realtime and RabbitMQ, and its
+  architecture was evaluated with the ATAM method.
+authors:
+  - given-names: Artur
+    family-names: Bomtempo Colen
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Eduarda
+    family-names: Vieira Gonçalves
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Eric
+    family-names: Gregório Leal
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Giuliano
+    family-names: Libanio Beghini Percope
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Laura
+    family-names: Campos Pontara Lopes
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Sthel
+    family-names: Felipe Torres
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Cleiton
+    family-names: Silva Tavares
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Cristiano
+    name-particle: de
+    family-names: Macêdo Neto
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: João Paulo
+    family-names: Carneiro Aramuni
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+keywords:
+  - carpooling
+  - university mobility
+  - student transportation
+  - ride sharing
+  - software architecture
+  - ATAM
+  - NestJS
+  - Nuxt
+  - React Native
+repository-code: https://github.com/arturbomtempo-dev/unicarona
+license: MIT
+version: 1.0.0
+date-released: 2026-12-21
