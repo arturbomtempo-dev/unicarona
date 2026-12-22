@@ -45,8 +45,8 @@ The system is a monorepo with an **Android app** (Expo and React Native), a **we
 - [Deployment](#-deployment)
 - [Project Structure](#-project-structure)
 - [Demo](#-demo)
-- [Testing](#-testing)
-- [Documentation](#-documentation)
+- [Tests](#-tests)
+- [Documentation and References](#-documentation-and-references)
 - [Authors](#-authors)
   - [Author](#author)
   - [Collaborators](#collaborators)
@@ -78,7 +78,7 @@ University students spend a significant part of their budget on the daily commut
 - **Context:** it was developed as the interdisciplinary project of the Software Engineering course at PUC Minas (2026/2), by a team of six students, and is now maintained as a portfolio project.
 - **Where it applies:** any university community that shares routes between homes and campuses, starting with Belo Horizonte.
 
-The product documentation (in Portuguese) covers the business model, personas, requirements, modeling, wireframes, heuristic evaluation, solution design, architecture evaluation and test plan. See [Documentation](#-documentation).
+The product documentation (in Portuguese) covers the business model, personas, requirements, modeling, wireframes, heuristic evaluation, solution design, architecture evaluation and test plan. See [Documentation and References](#-documentation-and-references).
 
 ---
 
@@ -158,11 +158,11 @@ UniCarona follows a **client-server architecture with a modular monolith on the 
 
 The main diagrams are part of the architecture document ([modeling](./docs/05-modeling.md) and [architecture evaluation](./docs/09-architecture-evaluation.md)).
 
-|                  Architecture overview                  |                    Components and deployment                    |
-| :-----------------------------------------------------: | :-------------------------------------------------------------: |
+|                                    Architecture overview                                     |                                   Components and deployment                                    |
+| :------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
 | <img src="./docs/diagrams/architecture.png" alt="Architecture overview diagram" width="400"> | <img src="./docs/diagrams/components.png" alt="Components and deployment diagram" width="400"> |
-|                    **Class diagram**                    |                       **Data model (ERD)**                       |
-| <img src="./docs/diagrams/classes.png" alt="Class diagram" width="400"> | <img src="./docs/diagrams/er.svg" alt="Entity-relationship diagram" width="400"> |
+|                                      **Class diagram**                                       |                                      **Data model (ERD)**                                      |
+|           <img src="./docs/diagrams/classes.png" alt="Class diagram" width="400">            |        <img src="./docs/diagrams/er.svg" alt="Entity-relationship diagram" width="400">        |
 
 ---
 
@@ -181,11 +181,11 @@ The main diagrams are part of the architecture document ([modeling](./docs/05-mo
 
 Each package validates its environment at startup and ships a versioned `.env.example`. Real `.env` files are never committed.
 
-| Package | Main variables | Reference |
-| ------- | -------------- | --------- |
+| Package  | Main variables                                                                                                                                                                  | Reference                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `server` | `DATABASE_URL`, `JWT_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `FIREBASE_SERVICE_ACCOUNT_BASE64`, `ASAAS_API_KEY`, `LOCATIONIQ_API_KEY`, `AMQP_URL`, `CORS_ORIGINS` | [Environment variables](./server/README.md#environment-variables) |
-| `web` | `NUXT_API_PROXY_TARGET`, `NUXT_WEB_PROXY_SECRET`, `NUXT_PUBLIC_USE_MOCK`, `NUXT_PUBLIC_DESIGN_SYSTEM_ENABLED` | [Environment variables](./web/README.md#environment-variables) |
-| `mobile` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_USE_MOCK` | [Environment variables](./mobile/README.md#environment-variables) |
+| `web`    | `NUXT_API_PROXY_TARGET`, `NUXT_WEB_PROXY_SECRET`, `NUXT_PUBLIC_USE_MOCK`, `NUXT_PUBLIC_DESIGN_SYSTEM_ENABLED`                                                                   | [Environment variables](./web/README.md#environment-variables)    |
+| `mobile` | `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_USE_MOCK`                                                                                                                                   | [Environment variables](./mobile/README.md#environment-variables) |
 
 The server's README explains how to obtain each credential (Firebase service account, Supabase keys, Asaas sandbox key, LocationIQ token and the CloudAMQP URL). `EXPO_PUBLIC_*` and `NUXT_PUBLIC_*` variables are bundled into the clients: never put secrets in them.
 
@@ -243,10 +243,10 @@ To change the schema, edit the table definitions and run `npm run db:generate`. 
 
 ## 🚀 Deployment
 
-| Package | Platform | How it is published |
-| ------- | -------- | ------------------- |
-| `server` | Render | Built with `npm run build` and started with `npm run start:prod`. The platform terminates TLS and the API redirects HTTP to HTTPS in production. |
-| `web` | Vercel | Published by a GitHub release, never by a commit. The `NUXT_API_PROXY_TARGET` variable points to the Render API. |
+| Package  | Platform  | How it is published                                                                                                                                                |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `server` | Render    | Built with `npm run build` and started with `npm run start:prod`. The platform terminates TLS and the API redirects HTTP to HTTPS in production.                   |
+| `web`    | Vercel    | Published by a GitHub release, never by a commit. The `NUXT_API_PROXY_TARGET` variable points to the Render API.                                                   |
 | `mobile` | EAS Build | The `preview` profile generates the internal-distribution APK and the `production` profile is reserved for the store (see [`mobile/eas.json`](./mobile/eas.json)). |
 
 Production environment variables live in each platform's dashboard. Keep the same `WEB_PROXY_SECRET` on Render (`WEB_PROXY_SECRET`) and on Vercel (`NUXT_WEB_PROXY_SECRET`) so the API accepts the visitor IP that the web proxy forwards.
@@ -320,23 +320,23 @@ Production environment variables live in each platform's dashboard. Keep the sam
 
 ### 📱 Mobile App
 
-|                                          Driver home                                          |                                        Search results                                         |                                        Seat request                                         |                                         PIX payment                                         |
-| :-------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: |
+|                                            Driver home                                            |                                             Search results                                             |                                            Seat request                                             |                                            PIX payment                                            |
+| :-----------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: |
 | <img src="./docs/images/screenshots/mobile/mobile-home-driver.png" alt="Driver home" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-search-result.png" alt="Search results" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-request-seat.png" alt="Seat request" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-payment-pix.png" alt="PIX payment" width="170"> |
 
-|                                         Request center                                         |                                       Offer a ride                                        |                                        My summary                                         |                                  Trips awaiting payment                                   |
-| :--------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: |
+|                                             Request center                                              |                                           Offer a ride                                            |                                           My summary                                            |                                                 Trips awaiting payment                                                  |
+| :-----------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------: |
 | <img src="./docs/images/screenshots/mobile/mobile-request-center.png" alt="Request center" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-offer-ride.png" alt="Offer a ride" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-my-summary.png" alt="My summary" width="170"> | <img src="./docs/images/screenshots/mobile/mobile-trips-awaiting-payment.png" alt="Trips awaiting payment" width="170"> |
 
 The full set of screens, including the light theme and the wireframes, is in [`docs/images`](./docs/images).
 
 ### 🌐 Web Dashboard
 
-|                                           Driver home                                           |                                          Ride history                                           |
-| :---------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: |
-| <img src="./docs/images/screenshots/web/11-general/web-home-driver-light.png" alt="Web driver home" width="400"> | <img src="./docs/images/screenshots/web/09-history/web-history-trips-light.png" alt="Web ride history" width="400"> |
-|                                            **Summary**                                           |                                          **Offer a ride**                                          |
-| <img src="./docs/images/screenshots/web/05-dashboards/web-summary-driver-light.png" alt="Web summary" width="400"> | <img src="./docs/images/screenshots/web/03-ride/web-offer-ride-light.png" alt="Web offer a ride" width="400"> |
+|                                                    Driver home                                                     |                                                    Ride history                                                     |
+| :----------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------: |
+|  <img src="./docs/images/screenshots/web/11-general/web-home-driver-light.png" alt="Web driver home" width="400">  | <img src="./docs/images/screenshots/web/09-history/web-history-trips-light.png" alt="Web ride history" width="400"> |
+|                                                    **Summary**                                                     |                                                  **Offer a ride**                                                   |
+| <img src="./docs/images/screenshots/web/05-dashboards/web-summary-driver-light.png" alt="Web summary" width="400"> |    <img src="./docs/images/screenshots/web/03-ride/web-offer-ride-light.png" alt="Web offer a ride" width="400">    |
 
 ### 💻 API Examples
 
@@ -368,15 +368,15 @@ The response contains `tokenType`, `accessToken`, `refreshToken`, their expirati
 
 ---
 
-## 🧪 Testing
+## ✅ Tests
 
 The three packages have automated test suites, with **2,245 tests** in total.
 
-| Package | Tests | Tooling | Command |
-| ------- | ----- | ------- | ------- |
+| Package  | Tests                          | Tooling                                                     | Command    |
+| -------- | ------------------------------ | ----------------------------------------------------------- | ---------- |
 | `server` | 679 unit and integration tests | Vitest, PGlite (Postgres with PostGIS in memory), Supertest | `npm test` |
-| `web` | 624 unit and component tests | Vitest, Nuxt test utils, happy-dom | `npm test` |
-| `mobile` | 942 unit and screen tests | Jest, jest-expo, Testing Library | `npm test` |
+| `web`    | 624 unit and component tests   | Vitest, Nuxt test utils, happy-dom                          | `npm test` |
+| `mobile` | 942 unit and screen tests      | Jest, jest-expo, Testing Library                            | `npm test` |
 
 Additional suites on the server:
 
@@ -390,7 +390,7 @@ Static checks, available in every package: `npm run lint`, `npm run typecheck` a
 
 ---
 
-## 📖 Documentation
+## 🔗 Documentation and References
 
 - **Architecture document (Portuguese):** [`docs/README.md`](./docs/README.md) with introduction, product, business model, requirements, modeling, wireframes, heuristic evaluation, solution design, architecture evaluation and test plan.
 - **Architecture evaluation:** [ATAM report](./docs/atam/atam-report.md) and the [measurements of the six non-functional requirements](./docs/09-architecture-evaluation.md).
@@ -406,21 +406,21 @@ Static checks, available in every package: `npm run lint`, `npm run typecheck` a
 
 ### Author
 
-| 👤 Name | 🖼️ Photo | :octocat: GitHub | 💼 LinkedIn | 📤 Gmail |
-| ------- | -------- | ---------------- | ----------- | -------- |
+| 👤 Name              | 🖼️ Photo                                                                                                                         | :octocat: GitHub                                                                                                                                                                               | 💼 LinkedIn                                                                                                                                                                                               | 📤 Gmail                                                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Artur Bomtempo Colen | <div align="center"><img src="https://avatars.githubusercontent.com/u/96635074?v=4" width="70" alt="Artur Bomtempo Colen"></div> | <div align="center"><a href="https://github.com/arturbomtempo-dev"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/artur-bomtempo/"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/linkedin.png" width="50" alt="LinkedIn"></a></div> | <div align="center"><a href="mailto:arturbcolen@gmail.com"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/gmail.png" width="60" alt="Gmail"></a></div> |
 
 ### Collaborators
 
 UniCarona was built as a team project. These are the students who developed it together with the author.
 
-| 👤 Name | 🖼️ Photo | :octocat: GitHub |
-| ------- | -------- | ---------------- |
-| Eduarda Vieira Gonçalves | <div align="center"><img src="https://avatars.githubusercontent.com/u/159597766?v=4" width="70" alt="Eduarda Vieira Gonçalves"></div> | <div align="center"><a href="https://github.com/eduardavieira-dev"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
-| Eric Gregório Leal | <div align="center"><img src="https://avatars.githubusercontent.com/u/181984841?v=4" width="70" alt="Eric Gregório Leal"></div> | <div align="center"><a href="https://github.com/Eric-Leal"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
-| Giuliano Libanio Beghini Percope | <div align="center"><img src="https://avatars.githubusercontent.com/u/112990487?v=4" width="70" alt="Giuliano Libanio Beghini Percope"></div> | <div align="center"><a href="https://github.com/GiulianoLBP"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
-| Laura Campos Pontara Lopes | <div align="center"><img src="https://avatars.githubusercontent.com/u/179180583?v=4" width="70" alt="Laura Campos Pontara Lopes"></div> | <div align="center"><a href="https://github.com/LauraPontara"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
-| Sthel Felipe Torres | <div align="center"><img src="https://avatars.githubusercontent.com/u/130579600?v=4" width="70" alt="Sthel Felipe Torres"></div> | <div align="center"><a href="https://github.com/SthelTorres"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
+| 👤 Name                          | 🖼️ Photo                                                                                                                                      | :octocat: GitHub                                                                                                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Eduarda Vieira Gonçalves         | <div align="center"><img src="https://avatars.githubusercontent.com/u/159597766?v=4" width="70" alt="Eduarda Vieira Gonçalves"></div>         | <div align="center"><a href="https://github.com/eduardavieira-dev"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div> |
+| Eric Gregório Leal               | <div align="center"><img src="https://avatars.githubusercontent.com/u/181984841?v=4" width="70" alt="Eric Gregório Leal"></div>               | <div align="center"><a href="https://github.com/Eric-Leal"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div>         |
+| Giuliano Libanio Beghini Percope | <div align="center"><img src="https://avatars.githubusercontent.com/u/112990487?v=4" width="70" alt="Giuliano Libanio Beghini Percope"></div> | <div align="center"><a href="https://github.com/GiulianoLBP"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div>       |
+| Laura Campos Pontara Lopes       | <div align="center"><img src="https://avatars.githubusercontent.com/u/179180583?v=4" width="70" alt="Laura Campos Pontara Lopes"></div>       | <div align="center"><a href="https://github.com/LauraPontara"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div>      |
+| Sthel Felipe Torres              | <div align="center"><img src="https://avatars.githubusercontent.com/u/130579600?v=4" width="70" alt="Sthel Felipe Torres"></div>              | <div align="center"><a href="https://github.com/SthelTorres"><img src="https://arturbomtempo-dev.github.io/arturbomtempo-cdn/assets/icons/github.png" width="50" alt="GitHub"></a></div>       |
 
 ---
 
